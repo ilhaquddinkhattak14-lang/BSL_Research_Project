@@ -1,0 +1,30 @@
+{
+  "margin_applied": 30,
+  "sequences_trimmed": 9305,
+  "sequences_actually_shortened": 152,
+  "no_hand_untrimmed": 239,
+  "margin_audit_median_retained_pct": {
+    "0": 100.0,
+    "5": 100.0,
+    "10": 100.0,
+    "15": 100.0,
+    "20": 100.0,
+    "25": 100.0,
+    "30": 100.0
+  },
+  "margin_audit_mean_retained_pct": {
+    "0": 93.17,
+    "5": 96.87,
+    "10": 98.09,
+    "15": 98.82,
+    "20": 99.26,
+    "25": 99.52,
+    "30": 99.69
+  },
+  "median_original_len": 40.0,
+  "median_trimmed_len": 39.0,
+  "mean_trimmed_len": 44.27,
+  "median_retained_pct": 100.0,
+  "mean_retained_pct": 99.7,
+  "min_retained_pct": 30.77
+}

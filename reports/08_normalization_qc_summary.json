@@ -1,0 +1,29 @@
+{
+  "samples": 9305,
+  "pass": 9305,
+  "fail": 0,
+  "max_shoulder_midpoint_error": 0.0,
+  "median_normalized_shoulder_width": 1.0,
+  "ranges": {
+    "pose": {
+      "abs_max": 39.30661,
+      "median_per_sample_abs_p99": 4.774259,
+      "values_gt_10": 4105
+    },
+    "face": {
+      "abs_max": 2.465046,
+      "median_per_sample_abs_p99": 0.774125,
+      "values_gt_10": 0
+    },
+    "left_hand": {
+      "abs_max": 17.61272,
+      "median_per_sample_abs_p99": 0.738326,
+      "values_gt_10": 275
+    },
+    "right_hand": {
+      "abs_max": 17.73139,
+      "median_per_sample_abs_p99": 0.742722,
+      "values_gt_10": 1609
+    }
+  }
+}

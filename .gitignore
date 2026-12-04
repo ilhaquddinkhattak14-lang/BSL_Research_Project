@@ -1,0 +1,28 @@
+# Python environments
+bsl_env/
+.python/
+__pycache__/
+*.pyc
+
+# Large data (~17 GB) - not stored on GitHub
+original_dataset/
+extracted_dataset/
+preprocessed_dataset/
+keypoints/
+train/
+test/
+validation/
+*.zip
+*.h5
+*.npy
+*.npz
+
+# Run logs
+logs/
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+~$*

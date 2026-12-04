@@ -1,0 +1,23 @@
+{
+  "psl_root": "D:\\Ventoy\\final year project\\New folder",
+  "extraction": {
+    "pose_xyz": true,
+    "pose_visibility": true,
+    "face_xyz": true,
+    "left_hand_xyz": true,
+    "right_hand_xyz": true,
+    "detection_mask": true,
+    "frame_index": true,
+    "timestamp_ms": true
+  },
+  "trimming": {
+    "samples": 25,
+    "identical": 25
+  },
+  "normalization": {
+    "samples": 25,
+    "identical_landmarks_and_reference_mask": 25,
+    "max_abs_diff": 0.0
+  },
+  "overall": "IDENTICAL"
+}

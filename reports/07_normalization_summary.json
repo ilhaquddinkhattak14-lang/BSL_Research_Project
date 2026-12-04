@@ -1,0 +1,45 @@
+{
+  "visibility_threshold": 0.5,
+  "reference_audit": {
+    "valid_frame_coverage_pct": {
+      "shoulder": 100.0,
+      "torso": 36.72
+    },
+    "median_per_sample_coverage_pct": {
+      "shoulder": 100.0,
+      "torso": 0.0
+    },
+    "p05_per_sample_coverage_pct": {
+      "shoulder": 100.0,
+      "torso": 0.0
+    },
+    "samples_ge95_coverage": {
+      "shoulder": 9303,
+      "torso": 2447
+    },
+    "samples_lt90_coverage": {
+      "shoulder": 1,
+      "torso": 6738
+    },
+    "median_scale_cv": {
+      "shoulder": 0.01455,
+      "torso": 0.012215
+    }
+  },
+  "samples_normalized": 9305,
+  "samples_excluded": 0,
+  "direct_reference_coverage_pct": {
+    "median": 100.0,
+    "mean": 100.0,
+    "min": 71.429
+  },
+  "shoulder_width_px": {
+    "median": 298.22,
+    "min": 44.875,
+    "max": 663.926
+  },
+  "aspect_ratios": [
+    1.3333,
+    1.7778
+  ]
+}

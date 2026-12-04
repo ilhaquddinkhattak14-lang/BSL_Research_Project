@@ -1,0 +1,61 @@
+{
+  "strategy": "signer_independent",
+  "seed": 42,
+  "attempts": 20000,
+  "fraction_cost": 0.0008,
+  "signers": {
+    "test": [
+      4,
+      7,
+      15
+    ],
+    "validation": [
+      5,
+      12,
+      18
+    ],
+    "train": [
+      1,
+      2,
+      3,
+      6,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      16,
+      17
+    ]
+  },
+  "train": {
+    "samples": 6510,
+    "fraction": 0.6996,
+    "signers": 12,
+    "classes_present": 60,
+    "min_per_class": 72,
+    "max_per_class": 148,
+    "frames": 283247
+  },
+  "validation": {
+    "samples": 1396,
+    "fraction": 0.15,
+    "signers": 3,
+    "classes_present": 60,
+    "min_per_class": 19,
+    "max_per_class": 44,
+    "frames": 67661
+  },
+  "test": {
+    "samples": 1399,
+    "fraction": 0.1503,
+    "signers": 3,
+    "classes_present": 60,
+    "min_per_class": 18,
+    "max_per_class": 36,
+    "frames": 61001
+  },
+  "signer_overlap_between_splits": [],
+  "sample_overlap_between_splits": 0
+}

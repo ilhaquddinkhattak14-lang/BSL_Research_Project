@@ -1,0 +1,69 @@
+{
+  "samples_expected": 9305,
+  "samples_pass": 9305,
+  "samples_fail": 0,
+  "fail_reasons": {},
+  "total_frames": 414020,
+  "mean_detection_pct_per_sample": {
+    "pose": 100.0,
+    "face": 98.57,
+    "left": 44.14,
+    "right": 69.58,
+    "either": 83.7
+  },
+  "frame_level_pct": {
+    "pose": 99.9971,
+    "face": 98.2902,
+    "left": 44.059,
+    "right": 69.0641,
+    "both": 30.5896,
+    "left_only": 13.4694,
+    "right_only": 38.4745,
+    "neither": 17.4665
+  },
+  "samples_with_no_hand_at_all": 239,
+  "leading_no_hand_frames": {
+    "median": 0.0,
+    "mean": 1.42
+  },
+  "trailing_no_hand_frames": {
+    "median": 0.0,
+    "mean": 1.57
+  },
+  "either_hand_internal_gaps": {
+    "1": {
+      "count": 3116,
+      "share_pct": 36.48
+    },
+    "2": {
+      "count": 1474,
+      "share_pct": 17.26
+    },
+    "3-5": {
+      "count": 2083,
+      "share_pct": 24.39
+    },
+    "6-10": {
+      "count": 1168,
+      "share_pct": 13.67
+    },
+    "11-20": {
+      "count": 524,
+      "share_pct": 6.13
+    },
+    ">20": {
+      "count": 177,
+      "share_pct": 2.07
+    }
+  },
+  "left_1_frame_gaps": 2571,
+  "left_2_frame_gaps": 1125,
+  "right_1_frame_gaps": 3534,
+  "right_2_frame_gaps": 1773,
+  "frames_per_sample": {
+    "min": 9,
+    "median": 40.0,
+    "mean": 44.49,
+    "max": 164
+  }
+}
