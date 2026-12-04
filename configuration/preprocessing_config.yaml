@@ -1,0 +1,79 @@
+# BSL (BdSLW60, Bangla Sign Language) preprocessing configuration.
+# Methodology source: psl.docx (PSL preprocessing report, Oct 2026) and the PSL project configs.
+# Values marked [PSL] are copied unchanged from the PSL methodology.
+
+project_root: D:\BSL_Research_Project
+
+dataset:
+  name: BdSLW60 video clips (Bangla Sign Language, word level)
+  kaggle_ref: hasaniut/bdslw60videoclips      # v2: per-trial clips, frame rate corrected to 30 FPS by the authors
+  kaggle_version: 2
+  kaggle_parent_ref: hasaniut/bdslw60        # parent dataset (word list BdSLW60.pdf)
+  license: CC BY-NC-ND 4.0                    # non-commercial; no redistribution of derived data
+  original_dir: original_dataset              # downloaded archive, never modified
+  extracted_dir: extracted_dataset            # unzipped clips, treated as read-only
+  video_extensions: [.mp4]
+
+paths:
+  annotations: annotations
+  keypoints_raw: keypoints/clean_extraction_raw
+  keypoints_trimmed: keypoints/clean_extraction_trimmed_30
+  keypoints_normalized: keypoints/clean_extraction_normalized_shoulder
+  preprocessed: preprocessed_dataset
+  frames: extracted_frames
+  reports: reports
+  visualizations: visualizations
+  logs: logs
+  splits: {train: train, validation: validation, test: test}
+
+mediapipe:                                    # [PSL] identical model file and thresholds
+  model_path: models\holistic_landmarker.task
+  model_sha256: e2dab61191e2dcd0a15f943d8e3ed1dce13c82dfa597b9dd39f562975a50c3f8
+  running_mode: VIDEO
+  min_face_detection_confidence: 0.5
+  min_face_suppression_threshold: 0.5
+  min_face_landmarks_confidence: 0.5
+  min_pose_detection_confidence: 0.5
+  min_pose_suppression_threshold: 0.5
+  min_pose_landmarks_confidence: 0.5
+  min_hand_landmarks_confidence: 0.5
+  output_face_blendshapes: false
+  output_segmentation_mask: false
+
+extraction:
+  resize: none                                # [PSL] native resolution
+  frame_sampling: none                        # [PSL] every decoded frame
+  fps_fallback: 25.0                          # [PSL] used only if the container reports no FPS
+  workers: 4                                  # parallel videos; each worker owns its own landmarker (results identical to serial)
+
+trimming:
+  margin_frames: 30                           # [PSL] validated margin around first/last detected hand
+  audit_margins: [0, 5, 10, 15, 20, 25, 30]   # [PSL] audit grid
+
+interpolation:
+  enabled: false                              # [PSL] rejected after independent visual validation
+
+normalization:                                # [PSL]
+  reference: shoulder_width
+  left_shoulder: 11
+  right_shoulder: 12
+  left_hip: 23
+  right_hip: 24
+  scale: sequence_median
+  pixel_aware: true
+  centre_z: false
+
+split:                                        # BSL-specific (PSL could not split; 1 sample per gloss)
+  strategy: signer_independent
+  ratios: {train: 0.70, validation: 0.15, test: 0.15}
+  seed: 42
+  attempts: 20000
+
+h5:
+  file_name: bsl_preprocessed_master.h5
+  compression: gzip
+  compression_level: 4
+
+visualization:
+  seed: 7
+  samples: 6

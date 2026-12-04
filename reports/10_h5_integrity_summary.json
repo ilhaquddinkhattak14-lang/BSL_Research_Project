@@ -1,0 +1,12 @@
+{
+  "file": "D:\\BSL_Research_Project\\preprocessed_dataset\\bsl_preprocessed_master.h5",
+  "size_mb": 2467.44,
+  "groups": 9305,
+  "index_records": 9305,
+  "samples_pass": 9305,
+  "samples_fail": 0,
+  "total_frames": 411909,
+  "total_frames_attr": 411909,
+  "labels": 60,
+  "overall_status": "PASS"
+}

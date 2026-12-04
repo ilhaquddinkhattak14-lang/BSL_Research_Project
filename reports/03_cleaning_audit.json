@@ -1,0 +1,39 @@
+{
+  "video_files": 9307,
+  "valid_decodable": 9307,
+  "unique_sha256_among_valid": 9305,
+  "duplicate_hash_groups": 2,
+  "files_in_duplicate_groups": 4,
+  "cross_label_duplicate_groups": 0,
+  "selected_samples": 9305,
+  "classes": 60,
+  "signers": 18,
+  "excluded_by_reason": {
+    "exact_duplicate_same_label": 2
+  },
+  "flagged_by_reason": {
+    "filename_nonstandard_variant": 40,
+    "duplicate_signer_word_trial_key": 76
+  },
+  "folders_sharing_a_word_number": {},
+  "label_conflict_files": 0,
+  "samples_per_class": {
+    "min": 113,
+    "max": 219,
+    "mean": 155.08,
+    "imbalance_ratio_max_over_min": 1.938
+  },
+  "resolutions": {
+    "1280x720": 5994,
+    "960x720": 2688,
+    "1920x1080": 426,
+    "640x480": 197
+  },
+  "fps_values": {
+    "30.0": 9305
+  },
+  "dominant_hand": {
+    "L": 1634,
+    "R": 7671
+  }
+}

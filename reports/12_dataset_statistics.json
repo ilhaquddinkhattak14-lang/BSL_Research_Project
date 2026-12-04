@@ -1,0 +1,52 @@
+{
+  "samples": 9305,
+  "classes": 60,
+  "signers": 18,
+  "per_split": {
+    "train": 6510,
+    "validation": 1396,
+    "test": 1399
+  },
+  "samples_per_class": {
+    "min": 113,
+    "max": 219,
+    "mean": 155.08,
+    "std": 25.68
+  },
+  "samples_per_signer": {
+    "U1": 975,
+    "U2": 742,
+    "U3": 583,
+    "U4": 637,
+    "U5": 600,
+    "U6": 815,
+    "U7": 107,
+    "U8": 639,
+    "U9": 656,
+    "U10": 383,
+    "U11": 771,
+    "U12": 655,
+    "U13": 621,
+    "U14": 112,
+    "U15": 655,
+    "U16": 97,
+    "U17": 116,
+    "U18": 141
+  },
+  "dominant_hand_counts": {
+    "L": 1634,
+    "R": 7671
+  },
+  "mean_detected_pct_by_dominant_hand": {
+    "L": {
+      "left_hand": 80.68,
+      "right_hand": 34.71
+    },
+    "R": {
+      "left_hand": 36.36,
+      "right_hand": 77.01
+    }
+  },
+  "frames_raw_total": 414020,
+  "frames_trimmed_total": 411909
+}
