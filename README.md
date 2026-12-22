@@ -4,6 +4,20 @@
 
 This project applies the preprocessing methodology documented in `psl.docx` (Pakistan Sign Language project) to the BdSLW60 word-level video clips. Only the methodology is transferred: no PSL sign, gloss or label is mapped to BdSL.
 
+## Sign production models: results
+
+Five sign language production models were trained on the preprocessed data and tested on three unseen signers. The best, **GNN-LSTM, reaches 97.9% back-translation accuracy** (real test videos: 93.1%).
+
+| Model | Accuracy (BT-B top-1) | Parameters | Training time |
+|---|---|---|---|
+| **GNN-LSTM** | **97.9%** | 0.86 M | 3.4 h |
+| GCDM (diffusion) | 75.1% | 0.67 M | 1.9 h |
+| GCDM + MiniLM | 57.3% | 0.73 M | 1.3 h |
+| GCDM + CLIP | 53.8% | 0.75 M | 1.5 h |
+| SignLLM-style Transformer | 45.5% | 0.64 M | 4.6 h |
+
+All tables (data split, model parameters, training settings and losses, test metrics, per-sign and per-signer accuracy, recognizers) are in [MODEL_RESULTS.md](MODEL_RESULTS.md). The code is in [training/](training/).
+
 ## Dataset
 
 | | |

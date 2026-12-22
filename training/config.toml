@@ -1,0 +1,126 @@
+# BSL (BdSLW60) sign language PRODUCTION - comparison of the five G2 PSL models.
+# Relative paths are resolved against this training/ folder.
+#
+#   ..\train_env\Scripts\python.exe run_all.py            # full run (resumable)
+#   ..\train_env\Scripts\python.exe run_all.py --smoke    # quick pipeline test
+#
+# Training settings are copied from the PSL training code
+# (D:\Ventoy\final year project\New folder\psl_rerun\training\config.toml) so that
+# BSL is trained the same way. Every generator uses identical [train] settings.
+
+[paths]
+train_h5 = "../train/bsl_train.h5"
+val_h5 = "../validation/bsl_validation.h5"
+test_h5 = "../test/bsl_test.h5"
+meanings = "data/gloss_meanings.csv"     # label_id, gloss, English meaning (from BdSLW60.pdf)
+cache = "data/features_cache.npz"
+text_cache = "data/text_embeddings.npz"
+output = "outputs"
+smoke_output = "outputs_smoke"
+
+[features]                    # identical to PSL: 89 joints x 3 + 4 mask channels = 271 values/frame
+pose_points = [0, 11, 12, 13, 14, 15, 16]
+face_points = [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 409, 270, 269, 267, 0, 37, 39, 40, 185,
+               276, 283, 282, 295, 285, 300, 293, 334, 296, 336,
+               46, 53, 52, 65, 55, 70, 63, 105, 66, 107]
+use_hands = true
+# BdSLW60 has left- and right-dominant signers (train 22% left, test 9%). Left-dominant clips
+# are mirrored (x -> -x, hands and symmetric points swapped) in ALL splits, so every model
+# produces right-dominant signing and is compared against right-dominant references.
+canonical_right_hand = true
+
+[data]
+seq_len = 64                  # PSL main_seq_len; nearest-frame resampling as in PSL
+
+[augment]                     # PSL settings, training only
+rotation_deg = 15.0
+scale = [0.9, 1.1]
+shift = 0.1
+speed = [0.8, 1.2]
+noise_std = 0.01
+frame_drop_max = 0.1
+mirror = false
+
+[text]                        # frozen text encoders for GCDM + MiniLM / GCDM + CLIP
+minilm = "sentence-transformers/all-MiniLM-L6-v2"
+clip = "openai/clip-vit-base-patch32"
+
+[train]                       # identical for all five generators (PSL [diffusion] optimiser settings)
+# PSL diffusion: 800 epochs x 1026 videos = 820,800 training samples seen.
+# BSL train has 6510 clips -> 126 epochs = 820,260 samples seen (same amount of training).
+epochs = 126
+batch_size = 64
+lr = 4e-4
+weight_decay = 0.0
+warmup_epochs = 10
+grad_clip = 1.0
+augment = true
+val_every = 5
+val_max_samples = 512
+
+[diffusion]                   # PSL [diffusion] architecture and sampler
+d_model = 128
+layers = 4
+heads = 4
+ff_dim = 256
+timesteps = 1000
+sample_steps = 50             # DDIM steps
+guidance = 2.0                # classifier-free guidance
+label_dropout = 0.1
+prediction = "x0"             # PSL used "eps", which cannot pass a 128-wide denoiser (see slp/models.py); x0 = MDM
+
+[gnn_lstm]                    # Neural Sign Actors-inspired: LSTM over time + graph conv over the skeleton
+cond_dim = 128
+hidden = 192
+lstm_layers = 2
+joint_dim = 16
+gcn_layers = 2
+dropout = 0.1
+
+[signllm]                     # SignLLM-inspired: autoregressive (causal) Transformer, gloss prompt token
+d_model = 128
+layers = 4
+heads = 4
+ff_dim = 256
+dropout = 0.1
+input_noise = 0.1             # Gaussian noise on teacher-forced input frames (exposure-bias guard)
+
+[recognizer]                  # back-translation evaluator = PSL experiment A (BiGRU, best PSL model)
+hidden = 128
+layers = 2
+dropout = 0.1
+epochs = 50
+batch_size = 64
+lr = 5e-4
+weight_decay = 0.01
+label_smoothing = 0.1
+warmup_epochs = 5
+
+[final_recognizer]            # second, stronger back-translation evaluator (chosen in recognizer_study.py on
+                              # validation only: GRU + Transformer with hand dropout, ensemble 78.1% val top-1)
+members = ["hands_gru_drop", "hands_tf_drop"]   # variants from recognizer_study.VARIANTS; softmax averaged
+train_splits = ["train", "validation"]          # 15 signers; the test signers are never used
+epochs = 40                   # the study's schedule; the final weights are used (no split left to pick by)
+
+[evaluation]
+seed = 1234
+diversity_pairs_per_gloss = 20
+figure_glosses = ["baba", "aam", "doctor", "tv"]
+
+[models]
+run = ["gnn_lstm", "signllm", "gcdm", "gcdm_minilm", "gcdm_clip"]
+
+[runtime]
+threads = 4                   # i7-8550U: 4 physical cores
+seed = 0
+save_every = 1                # checkpoint every epoch (resume point; at most one epoch lost in a crash)
+memory_pause_gb = 1.0         # pause training if free RAM or free commit (RAM + page file) drops below this
+memory_resume_gb = 1.5        # ... and continue once both are above this again
+
+[smoke]                       # --smoke overrides
+train_samples = 320
+val_samples = 64
+test_samples = 120
+epochs = 2
+recognizer_epochs = 2
+sample_steps = 5

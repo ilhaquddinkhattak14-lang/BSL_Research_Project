@@ -20,6 +20,16 @@ validation/
 # Run logs
 logs/
 
+# Model training: environment, caches, checkpoints, generated sequences, smoke test
+train_env/
+training/data/*.npz
+training/outputs*/checkpoints/
+training/outputs*/generated/
+training/outputs_smoke/
+training/outputs_console.log
+training/**/*.pt
+training/outputs*/run.lock
+
 # Editor / OS
 .vscode/
 .idea/

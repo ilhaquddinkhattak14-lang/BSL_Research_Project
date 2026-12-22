@@ -1,0 +1,276 @@
+# Model training results: sign language production on BdSLW60
+
+Five sign language production (SLP) models were trained to generate Bangla Sign Language poses from a sign label, and tested on three signers they never saw. Every number below comes from the result files in [`training/outputs/results/`](training/outputs/results/); nothing was tuned on the test signers.
+
+| | |
+|---|---|
+| **Best model** | **GNN-LSTM**: 97.9% back-translation accuracy on unseen signers (95% CI [93.7, 100.0]) |
+| Real test videos, same recognizer | 93.1% |
+| Chance level | 1.7% (1 in 60) |
+| Run finished | 2026-12-14 05:01, CPU only (Intel i7-8550U, 4 threads) |
+
+**How to read "accuracy".** A generator cannot be scored like a classifier, so a sign *recognizer* (trained only on real videos) watches each generated sequence and names the sign. Accuracy (back-translation, BT) is how often it names the intended sign. BT-B is the stronger recognizer and the main score; BT-A is the original PSL BiGRU recognizer.
+
+## 1. Dataset and split
+
+| Split | Signers | Clips | Use |
+|---|---|---|---|
+| Train | U1, U2, U3, U6, U8, U9, U10, U11, U13, U14, U16, U17 (12) | 6,510 | Training all models |
+| Validation | U5, U12, U18 (3) | 1,396 | Model and evaluator selection only |
+| Test | U4, U7, U15 (3) | 1,399 | Final results, used once |
+| **Total** | **18** | **9,305** | 9,307 videos, 2 exact duplicates removed (SHA-256) |
+
+| Item | Value |
+|---|---|
+| Dataset | BdSLW60, 60 Bangla sign words, 30 fps (CC BY-NC-ND 4.0) |
+| Landmarks | MediaPipe Holistic: 7 upper-body pose + 40 lip/eyebrow + 2 × 21 hand points = 89 joints |
+| Values per frame | 89 joints × 3 (x, y, z) + 4 detection flags (pose, face, left hand, right hand) = 271 |
+| Frames per sign | 64 (nearest-frame resampling) |
+| Normalisation | Centred on the shoulder midpoint, scaled by the median shoulder width, standardised per value |
+| Handedness | Left-handed clips mirrored to right-handed in every split |
+
+## 2. Models and parameters
+
+| Model | Key | Inspired by | Type | Architecture | Input condition | Trainable parameters | Training objective |
+|---|---|---|---|---|---|---|---|
+| **GNN-LSTM** | `gnn_lstm` | Neural Sign Actors (Baltatzis et al., CVPR 2024) | Deterministic regression | Sign embedding (128) + time code → 2-layer LSTM (192) → per-joint features (16) → 2 residual graph-convolution layers over the skeleton | Sign label (gloss ID) | 861,879 | Masked MSE on coordinates + BCE on detection flags |
+| **GCDM** | `gcdm` | Gloss-conditioned diffusion (Tang et al., ACM TOMM 2025) | Diffusion (stochastic) | Transformer denoiser: width 128, 4 layers, 4 heads, feed-forward 256 | Sign label (gloss ID) | 673,551 | MSE on the clean pose (x0 prediction) |
+| **GCDM + MiniLM** | `gcdm_minilm` | GCDM + MiniLM (Wang et al., NeurIPS 2020) | Diffusion (stochastic) | Same denoiser as GCDM | Frozen all-MiniLM-L6-v2 embedding of the English meaning | 731,663 | MSE on the clean pose (x0 prediction) |
+| **GCDM + CLIP** | `gcdm_clip` | GCDM + CLIP (Radford et al., ICML 2021) | Diffusion (stochastic) | Same denoiser as GCDM | Frozen CLIP ViT-B/32 text embedding of the English meaning | 748,047 | MSE on the clean pose (x0 prediction) |
+| **SignLLM-style Transformer** | `signllm` | SignLLM (Fang et al.) | Autoregressive (deterministic) | Causal Transformer: width 128, 4 layers, 4 heads, feed-forward 256; sign token as prompt, one frame per step | Sign label (gloss ID) | 640,527 | Masked MSE + BCE, teacher forcing with input noise 0.1 |
+
+Parameter counts exclude the frozen text encoders (their embeddings are computed once).
+
+### Model-specific settings
+
+| Setting | GCDM / + MiniLM / + CLIP | GNN-LSTM | SignLLM-style |
+|---|---|---|---|
+| Hidden width | 128 | 192 (LSTM), 128 (condition), 16 per joint | 128 |
+| Layers | 4 Transformer layers | 2 LSTM + 2 graph-conv | 4 Transformer layers |
+| Attention heads | 4 | – | 4 |
+| Dropout | – (label dropout 0.1 for guidance) | 0.1 | 0.1 |
+| Diffusion steps (train / sample) | 1,000 cosine / 50 DDIM | – | – |
+| Classifier-free guidance | 2.0 | – | – |
+| Outputs per sign | Different every time | One fixed sequence | One fixed sequence |
+
+## 3. Training settings (identical for all five models)
+
+| Setting | Value |
+|---|---|
+| Epochs | 126 (same number of training samples as the PSL diffusion run: 820,260) |
+| Batch size | 64 |
+| Optimiser | AdamW, learning rate 4 × 10⁻⁴, weight decay 0 |
+| Schedule | 10-epoch linear warm-up, then cosine decay |
+| Gradient clipping | 1.0 |
+| Augmentation (training only) | rotation ±15°, scale 0.9–1.1, shift 0.1, speed 0.8–1.2, noise 0.01, frame drop ≤ 10% |
+| Validation | every 5 epochs on 512 validation clips |
+| Random seed | 0 (one run per model) |
+| Hardware | CPU only, Intel i7-8550U, 4 threads |
+
+### Training time and loss
+
+| Model | Training time | Train loss, epoch 1 | Train loss, epoch 126 | Validation loss, epoch 126 | Best validation loss (epoch) |
+|---|---|---|---|---|---|
+| GNN-LSTM | 3.40 h | 3.145 | 2.217 | 1.850 | 1.812 (25) |
+| GCDM | 1.85 h | 2.038 | 0.154 | 0.399 | 0.398 (115) |
+| GCDM + MiniLM | 1.31 h | 1.899 | 0.146 | 0.382 | 0.382 (115) |
+| GCDM + CLIP | 1.52 h | 1.887 | 0.146 | 0.384 | 0.384 (120) |
+| SignLLM-style Transformer | 4.63 h | 2.823 | 0.705 | 0.545 | 0.541 (70) |
+| **Total** | **12.7 h** | | | | |
+
+Each model family has its own loss, so losses can be compared within a row, not between rows. The SignLLM-style validation loss is measured with teacher forcing (the real previous frame is given).
+
+### Loss during training
+
+| Model | Train, ep 1 | Train, ep 25 | Train, ep 50 | Train, ep 75 | Train, ep 100 | Train, ep 126 |
+|---|---|---|---|---|---|---|
+| GNN-LSTM | 3.145 | 2.248 | 2.213 | 2.241 | 2.224 | 2.217 |
+| GCDM | 2.038 | 0.207 | 0.178 | 0.172 | 0.160 | 0.154 |
+| GCDM + MiniLM | 1.899 | 0.190 | 0.169 | 0.164 | 0.151 | 0.146 |
+| GCDM + CLIP | 1.887 | 0.190 | 0.169 | 0.164 | 0.151 | 0.146 |
+| SignLLM-style Transformer | 2.823 | 0.730 | 0.715 | 0.709 | 0.705 | 0.705 |
+
+| Model | Val, ep 5 | Val, ep 25 | Val, ep 50 | Val, ep 75 | Val, ep 100 | Val, ep 126 |
+|---|---|---|---|---|---|---|
+| GNN-LSTM | 1.840 | 1.812 | 1.844 | 1.852 | 1.855 | 1.850 |
+| GCDM | 1.073 | 0.462 | 0.424 | 0.405 | 0.402 | 0.399 |
+| GCDM + MiniLM | 1.036 | 0.437 | 0.408 | 0.390 | 0.385 | 0.382 |
+| GCDM + CLIP | 1.062 | 0.437 | 0.408 | 0.392 | 0.387 | 0.384 |
+| SignLLM-style Transformer | 0.913 | 0.583 | 0.548 | 0.542 | 0.544 | 0.545 |
+
+## 4. Test results (3 unseen signers, 1,399 clips)
+
+| Rank | Model | BT-B top-1 [95% CI] | BT-B top-5 | BT-A top-1 [95% CI] | BT-A top-5 | DTW-MJE all ↓ | DTW-MJE hands ↓ | FID ↓ | Diversity | Right hand shown | Left hand shown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **GNN-LSTM** | 97.9% [93.7, 100.0] | 100.0% | 100.0% [100.0, 100.0] | 100.0% | 0.123 | 0.136 | 7.45 | 0.000 | 96.7% | 43.8% |
+| 2 | GCDM | 75.1% [66.9, 82.8] | 94.0% | 86.5% [80.6, 91.9] | 97.9% | 0.200 | 0.193 | 7.67 | 0.187 | 75.6% | 40.0% |
+| 3 | GCDM + MiniLM | 57.3% [48.3, 65.9] | 83.6% | 70.8% [62.8, 78.4] | 92.1% | 0.207 | 0.224 | 8.13 | 0.191 | 76.8% | 42.9% |
+| 4 | GCDM + CLIP | 53.8% [44.8, 62.4] | 82.6% | 66.7% [58.0, 74.9] | 89.5% | 0.208 | 0.224 | 8.32 | 0.192 | 72.6% | 44.0% |
+| 5 | SignLLM-style Transformer | 45.5% [31.9, 58.2] | 73.0% | 50.0% [37.1, 63.0] | 76.1% | 0.195 | 0.203 | 18.22 | 0.000 | 96.9% | 44.4% |
+| – | *Real test videos (reference)* | 93.1% [89.6, 96.0] | 98.5% | 84.9% | 94.1% | 0.176* | 0.185* | 3.83** | 0.104 | 65.3% | 31.1% |
+
+| Metric | Meaning |
+|---|---|
+| BT-B / BT-A top-1 | Share of generated sequences the recognizer names correctly (top-5: correct sign among its 5 best guesses). Higher is better. |
+| 95% CI | Bootstrap over signs, 5,000 resamples |
+| DTW-MJE | Average joint position error after time alignment, in shoulder widths. Lower is better. |
+| FID | Distance between generated and real feature distributions. Lower is better. |
+| Diversity | Average difference between two generated sequences of the same sign. 0 = always the same output. Real signers: 0.104. |
+| Hand shown | Share of frames in which the model marks the hand as visible |
+
+\* Real-to-real: a test clip against a training clip of the same sign by another signer. \*\* Real validation clips against real test clips.
+
+- **GNN-LSTM vs GCDM:** the BT-B difference is 22.9 points, 95% CI [13.6, 32.2], so GNN-LSTM is better beyond chance.
+- **GNN-LSTM above real videos (97.9% vs 93.1%)** does not mean it signs better than people: it produces one clean, average sequence per sign (diversity 0), which is easy to recognise. Real people sign with variation.
+- The ranking is the same under both recognizers.
+
+## 5. Signs each model gets wrong (BT-B)
+
+| Model | Signs below 50% | Signs at 0% | Weakest signs |
+|---|---|---|---|
+| GNN-LSTM | 1 / 60 | 1 | Bandage 0% |
+| GCDM | 14 / 60 | 1 | AIDS 0%, Twin baby 5%, Television 5%, Toothpaste 14%, Daughter 20% |
+| GCDM + MiniLM | 26 / 60 | 3 | Father 0%, Rice 0%, Twin baby 0%, AIDS 3%, Shoe 4% |
+| GCDM + CLIP | 26 / 60 | 3 | AIDS 0%, Twin baby 0%, Mother 0%, Rice 4%, Shoe 4% |
+| SignLLM-style Transformer | 34 / 60 | 34 | Apple 0%, Air conditioner 0%, AIDS 0%, Pineapple 0%, Audio cassette 0% |
+| *Real test videos* | – | – | Sister 45%, Apartment 46%, Cream 56%, Grandmother 64%, Biscuits 73% |
+
+GNN-LSTM and the SignLLM-style model are deterministic: all test clips of a sign get the same output, so each sign scores either 0% or 100%.
+
+## 6. Real test videos by signer (BT-B recognizer)
+
+| Test signer | Clips | Top-1 | Top-5 | Frames with a hand detected |
+|---|---|---|---|---|
+| U4 | 637 | 91.5% | 98.6% | 61.1% |
+| U7 | 107 | 88.8% | 98.1% | 96.7% |
+| U15 | 655 | 95.3% | 98.5% | 80.8% |
+| **All** | **1,399** | **93.1%** | **98.5%** | |
+
+## 7. The recognizers used to score the models
+
+Both recognizers were trained on real videos only and never saw the test signers.
+
+| Recognizer | Used for | Architecture | Parameters | Trained on | Epochs | Validation top-1 | Training time |
+|---|---|---|---|---|---|---|---|
+| BiGRU (PSL experiment A) | BT-A | Linear 271→128, 2-layer bidirectional GRU (128), mean pooling, classifier | 545,340 | 12 training signers | 50 (best at 48) | 69.1% | 0.55 h |
+| Ensemble: GRU + Transformer, hand dropout | BT-B (main score) | Average of the two members below, on hand-shape, hand-position and velocity features | 1,154,168 | 12 training + 3 validation signers | 40 per member | 78.1% (ensemble, chosen on validation before retraining) | 1.21 h + 2.53 h |
+
+### Recognizer selection study (validation signers only)
+
+| Variant | Features | Model | Hand dropout | Parameters | Epochs | Best val top-1 | Best val top-5 | Best epoch | Time |
+|---|---|---|---|---|---|---|---|---|---|
+| `hands_gru` | hands | GRU | no | 547,004 | 40 | 74.2% | 85.1% | 28 | 49 min |
+| `hands_face_gru` | hands + face | GRU | no | 557,244 | 40 | 73.0% | 83.9% | 22 | 51 min |
+| `hands_gru_drop` (chosen) | hands | GRU | yes | 547,004 | 40 | 76.2% | 87.5% | 30 | 58 min |
+| `hands_tf_drop` (chosen) | hands | Transformer | yes | 607,164 | 40 | 76.1% | 85.8% | 36 | 109 min |
+| **Ensemble of the two chosen** | | | | | | **78.1%** | | | |
+
+## 8. Diffusion: noise prediction vs clean-pose prediction
+
+GCDM was first trained with the original PSL recipe (predict the noise, "ε"). It failed completely, so the three diffusion models predict the clean pose ("x0") instead. Everything else is unchanged.
+
+| GCDM target | BT-A top-1 | BT-A top-5 | DTW-MJE all | FID | Final train loss | Training time |
+|---|---|---|---|---|---|---|
+| ε, noise (PSL recipe) | 1.7% | 8.4% | 0.855 | 26.27 | 0.570 | 1.78 h |
+| **x0, clean pose (used)** | **86.5%** | **97.9%** | **0.200** | **7.67** | 0.154 | 1.85 h |
+
+Why ε fails: the denoiser is 128 wide but each frame has 271 values, so it cannot represent 143 of the 271 noise directions. Its loss cannot fall below 143/271 ≈ 0.53, and the observed floor was 0.54. Clean poses fit easily: 64 directions explain 99.9% of their variance.
+
+## 9. Text conditioning (MiniLM, CLIP)
+
+| Condition | BT-B top-1 | Change vs gloss ID | Mean similarity to the closest other meaning | Does similarity predict failures? (Spearman ρ, p) |
+|---|---|---|---|---|
+| Gloss ID (GCDM) | 75.1% | – | – | – |
+| MiniLM text | 57.3% | -17.7 points | 0.50 | No (ρ = -0.02, p = 0.90) |
+| CLIP text | 53.8% | -21.2 points | 0.87 | No (ρ = 0.14, p = 0.29) |
+
+Text conditioning lowered accuracy, and signs with similar meanings were not the ones that failed, so the cause is still open.
+
+## 10. Accuracy for every sign (BT-B top-1, %)
+
+| # | Sign | Meaning | GNN-LSTM | GCDM | GCDM + MiniLM | GCDM + CLIP | SignLLM-style Transformer |
+|---|---|---|---|---|---|---|---|
+| 1 | baba | Father | 100 | 90 | 0 | 10 | 0 |
+| 2 | attio | Relatives | 100 | 82 | 18 | 14 | 100 |
+| 3 | bhai | Brother | 100 | 86 | 50 | 14 | 0 |
+| 4 | bon | Sister | 100 | 32 | 18 | 9 | 0 |
+| 5 | bou | Wife | 100 | 48 | 48 | 43 | 0 |
+| 6 | chacha | Paternal uncle | 100 | 100 | 100 | 61 | 100 |
+| 7 | chachi | Paternal aunt | 100 | 52 | 39 | 43 | 0 |
+| 8 | dada | Grandfather | 100 | 100 | 100 | 43 | 100 |
+| 9 | dadi | Grandmother | 100 | 100 | 91 | 95 | 0 |
+| 10 | daeitto | Responsibility | 100 | 100 | 100 | 100 | 100 |
+| 11 | debor | Husband's younger brother | 100 | 43 | 67 | 33 | 0 |
+| 12 | dulavai | Sister's husband | 100 | 87 | 74 | 78 | 0 |
+| 13 | konna | Daughter | 100 | 20 | 70 | 50 | 0 |
+| 14 | maa | Mother | 100 | 95 | 14 | 0 | 0 |
+| 15 | aam | Mango | 100 | 100 | 91 | 91 | 100 |
+| 16 | alu | Potato | 100 | 100 | 100 | 100 | 100 |
+| 17 | anaros | Pineapple | 100 | 96 | 87 | 87 | 0 |
+| 18 | angur | Grapes | 100 | 89 | 100 | 95 | 100 |
+| 19 | aaple | Apple | 100 | 94 | 89 | 83 | 0 |
+| 20 | biscuts | Biscuits | 100 | 100 | 68 | 50 | 100 |
+| 21 | boroi | Jujube | 100 | 77 | 32 | 23 | 0 |
+| 22 | cake | Cake | 100 | 75 | 30 | 50 | 100 |
+| 23 | cha | Tea | 100 | 95 | 86 | 95 | 100 |
+| 24 | chal | Rice | 100 | 100 | 0 | 4 | 0 |
+| 25 | chini | Sugar | 100 | 100 | 100 | 95 | 0 |
+| 26 | chips | Chips | 100 | 26 | 13 | 9 | 0 |
+| 27 | chocolate | Chocolate | 100 | 100 | 13 | 13 | 100 |
+| 28 | dal | Lentils | 100 | 60 | 8 | 20 | 0 |
+| 29 | bottam | Button | 100 | 100 | 95 | 100 | 0 |
+| 30 | tupi | Cap | 100 | 24 | 55 | 52 | 0 |
+| 31 | chadar | Shawl | 100 | 90 | 95 | 90 | 100 |
+| 32 | chiruni | Comb | 100 | 90 | 40 | 70 | 0 |
+| 33 | chosma | Spectacles | 100 | 90 | 90 | 76 | 100 |
+| 34 | churi | Bangles | 100 | 100 | 70 | 75 | 100 |
+| 35 | clip | Clip | 100 | 100 | 100 | 100 | 0 |
+| 36 | cream | Cream | 100 | 61 | 28 | 33 | 0 |
+| 37 | tattha | Data | 100 | 57 | 29 | 29 | 0 |
+| 38 | denadar | Indebted | 100 | 29 | 19 | 24 | 0 |
+| 39 | jomoj | Twin baby | 100 | 5 | 0 | 0 | 0 |
+| 40 | juta | Shoe | 100 | 100 | 4 | 4 | 100 |
+| 41 | toothpaste | Toothpaste | 100 | 14 | 10 | 5 | 0 |
+| 42 | tshirt | T-shirt | 100 | 100 | 75 | 75 | 100 |
+| 43 | tubelight | Tubelight | 100 | 32 | 32 | 55 | 100 |
+| 44 | tv | Television | 100 | 5 | 20 | 5 | 0 |
+| 45 | ac | Air conditioner | 100 | 100 | 90 | 75 | 0 |
+| 46 | apartment | Apartment | 100 | 100 | 75 | 50 | 100 |
+| 47 | audio cassette | Audio cassette | 100 | 52 | 5 | 10 | 0 |
+| 48 | ayna | Mirror | 100 | 100 | 93 | 100 | 100 |
+| 49 | balti | Water bucket | 100 | 33 | 29 | 38 | 0 |
+| 50 | balu | Sand | 100 | 100 | 100 | 86 | 100 |
+| 51 | aids | AIDS | 100 | 0 | 3 | 0 | 0 |
+| 52 | baat | Arthritis | 100 | 91 | 82 | 94 | 100 |
+| 53 | baandej | Bandage | 0 | 100 | 59 | 52 | 0 |
+| 54 | capsule | Capsule | 100 | 61 | 68 | 65 | 100 |
+| 55 | chikissha | Treatment | 100 | 29 | 32 | 46 | 0 |
+| 56 | chokh utha | Conjunctivitis | 100 | 100 | 97 | 69 | 100 |
+| 57 | dengue | Dengue | 100 | 85 | 48 | 67 | 0 |
+| 58 | doctor | Doctor | 100 | 100 | 94 | 100 | 100 |
+| 59 | dongson | Bite | 100 | 100 | 100 | 97 | 100 |
+| 60 | durbol | Weak | 100 | 91 | 61 | 36 | 100 |
+
+## 11. Files
+
+| Path | Contents |
+|---|---|
+| `training/config.toml` | All settings used for the run |
+| `training/run_all.py, training/slp/` | Training and evaluation code for the five models |
+| `training/recognizer_study.py, training/train_final_recognizer.py` | Recognizer selection and final recognizer |
+| `training/outputs/results/*.json` | Full metrics, per-sign accuracy and per-epoch loss for every model |
+| `training/outputs/results/comparison.csv` | Main comparison as a spreadsheet |
+| `training/outputs/results/reference.json` | Real-video reference and BT-A recognizer |
+| `training/outputs/recognizer_study/` | Recognizer study results and log |
+| `training/outputs_psl_recipe/` | The failed noise-prediction (ε) GCDM run |
+| `training/outputs/reports/comparison_report.md` | Run report with sample skeleton figures |
+| `training/outputs/reports/figures/` | Skeleton frames of real and generated signs |
+
+Model weights, generated sequences and landmark files are not included: the dataset licence (CC BY-NC-ND 4.0) does not allow redistributing derived files, and they can be recreated with `training/run_all.py`.
+
+## 12. Limitations
+
+- One training run (seed 0) per model and three test signers; small differences between the lower-ranked models may not be meaningful.
+- Word level only (60 signs). Results are not comparable with the original papers, which use other datasets and metrics.
+- Accuracy is automatic. No Deaf signers have rated the generated signing yet.
+- The recognizers use the same MediaPipe landmarks as the generators, so they share their errors.
