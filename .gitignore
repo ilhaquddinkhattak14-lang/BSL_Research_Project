@@ -48,3 +48,6 @@ training/outputs*/run.lock
 Thumbs.db
 desktop.ini
 ~$*
+
+# Papers and rating study: kept locally (contain clip ids and poses derived from the dataset)
+paper/

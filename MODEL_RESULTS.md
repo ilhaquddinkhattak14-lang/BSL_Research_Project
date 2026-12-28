@@ -18,7 +18,7 @@ Five sign language production (SLP) models were trained to generate Bangla Sign 
 | Split | Signers | Clips | Use |
 |---|---|---|---|
 | Train | U1, U2, U3, U6, U8, U9, U10, U11, U13, U14, U16, U17 (12) | 6,510 | Training all models |
-| Validation | U5, U12, U18 (3) | 1,396 | Model and evaluator selection only |
+| Validation | U5, U12, U18 (3) | 1,396 | Model and evaluator selection; 19 clips of U18 are outliers (section 14) |
 | Test | U4, U7, U15 (3) | 1,399 | Development results; scored more than once and used in one design decision |
 | **Total** | **18** | **9,305** | 9,307 videos, 2 exact duplicates removed (SHA-256) |
 
@@ -178,7 +178,7 @@ GCDM was first trained with the original PSL recipe (predict the noise, "ε"). I
 | ε, noise (PSL recipe) | 1.7% | 8.4% | 0.855 | 26.27 | 0.570 | 1.78 h |
 | **x0, clean pose (used)** | **86.5%** | **97.9%** | **0.200** | **7.67** | 0.154 | 1.85 h |
 
-Why ε fails: the denoiser is 128 wide but each frame has 271 values, so it cannot represent 143 of the 271 noise directions. Its loss cannot fall below 143/271 ≈ 0.53, and the observed floor was 0.54. Clean poses fit easily: 64 directions explain 99.9% of their variance.
+Why the ε loss gets stuck: the denoiser is 128 wide but each frame has 271 values, so it cannot represent 143 of the 271 noise directions. This explains the loss, but not by itself the failed samples (section 14). The loss cannot fall below 143/271 ≈ 0.53, and the observed floor was 0.54. Clean poses fit easily: 64 directions explain 99.9% of their variance.
 
 ## 9. Text conditioning (MiniLM, CLIP)
 
@@ -188,7 +188,7 @@ Why ε fails: the denoiser is 128 wide but each frame has 271 values, so it cann
 | MiniLM text | 57.3% | -17.7 points | 0.50 | No (ρ = -0.02, p = 0.90) |
 | CLIP text | 53.8% | -21.2 points | 0.87 | No (ρ = 0.14, p = 0.29) |
 
-Text conditioning lowered accuracy, and signs with similar meanings were not the ones that failed, so the cause is still open.
+Text conditioning lowered accuracy, and signs with similar meanings were not the ones that failed, so the cause is still open. The two kinds of condition also differ in scale by a factor of about 14 (section 14), so this comparison does not show that pretrained text is worse.
 
 ## 10. Accuracy for every sign (BT-B top-1, %)
 
@@ -315,3 +315,34 @@ Mean ± standard deviation over seeds 0, 1 and 2. Interval: 95% bootstrap over s
 - GNN-LSTM is first and GCDM second in every seed. GCDM + MiniLM is ahead of GCDM + CLIP by 5.1 points [2.1, 8.7] and in every seed.
 - The SignLLM-style model varies most between seeds and cannot be separated from the text-conditioned variants.
 - Averaging the samples raises BT-B in every seed: by 7.7 [1.3, 14.0], 10.2 [3.8, 16.5] and 7.4 [1.1, 13.6] points (`training/outputs_seeds/seed_averaging.json`).
+
+## 14. Checks after internal reviews (28 December 2026)
+
+**Recognizer without shared signers (BT-C).** Same design as BT-B, trained only on the six signers no generator has seen (U4, U5, U7, U12, U15, U18; 2,795 clips). It reads 82.7% of the 6,510 real clips of the other 12 signers. Source: `training/run_disjoint_recognizer.py`, `training/outputs_disjoint/`.
+
+| System | BT-C top-1 [95% interval] |
+|---|---|
+| Class mean (no training) | 96.6 [91.4, 100.0] |
+| Central training clip | 90.4 [82.1, 97.0] |
+| Random training clip (20 draws) | 83.7 [79.7, 87.2] |
+| GNN-LSTM | 91.5 [83.5, 98.3] |
+| GCDM | 67.7 [59.5, 75.7] |
+| GCDM + MiniLM | 51.9 [43.6, 59.8] |
+| GCDM + CLIP | 45.7 [37.2, 53.9] |
+| SignLLM-style, corrected rollout | 49.2 [38.6, 59.7] |
+| SignLLM-style, original rollout | 45.0 [34.1, 56.2] |
+
+**Why averaging helps.** BT-B top-1 in %, means over three seeds. Source: `training/run_averaging_control.py`, `training/outputs/baselines/averaging_control.json`; the same test with BT-C is in `training/outputs_disjoint/`.
+
+| Model | Samples | Averaged | One sample repeated | Smoothed over time |
+|---|---|---|---|---|
+| GCDM | 75.3 | 83.1 | 76.0 | 77.4 |
+| GCDM + MiniLM | 56.7 | 66.9 | 55.0 | 55.5 |
+| GCDM + CLIP | 51.6 | 58.9 | 50.5 | 50.5 |
+
+- Removing variation alone hardly changes BT-B but worsens FID (GCDM 7.65 to 11.48). FID reacts to lost variation within one model, yet systems without any variation score as well as varied models.
+- **Rollout of the SignLLM-style model:** the gain comes from setting the coordinates of absent joints to zero (61.8%), not from thresholding the flags (45.2%); both together give 57.5%. Under BT-C the gain of the corrected rollout is only 4.2 points [-3.2, 11.8].
+- **Outliers:** in 19 validation clips of U18 (signs AIDS and Arthritis) the shoulders are detected unreliably. They dominate the validation losses in section 3. No training or test clip is affected.
+- **Condition scale:** learned sign codes have a mean norm of about 11, projected text embeddings about 0.75.
+- Sources of the last three points: `training/run_review_checks.py`, `training/outputs/baselines/review_checks.json`.
+- **Still running:** the effect of network width (`training/run_width.py`) and text conditions at equal scale (`training/run_text_scale.py`).

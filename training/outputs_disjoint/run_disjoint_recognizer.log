@@ -1,0 +1,119 @@
+2026-12-28 21:45:01 [hands_gru_drop] 2795 clips, signers [4, 5, 7, 12, 15, 18], epochs 40, starting at epoch 0
+2026-12-28 21:45:37 [hands_gru_drop] epoch 1/40 loss 3.8653 37s
+2026-12-28 21:46:04   [memory] LOW: free RAM 3.77 GB, free commit 0.99 GB - pausing until both > 1.5 GB (close other programs to continue sooner)
+2026-12-28 21:46:19   [memory] resumed after 0.3 min: free RAM 4.48 GB, free commit 2.31 GB
+2026-12-28 21:46:33 [hands_gru_drop] epoch 2/40 loss 2.9300 56s
+2026-12-28 21:46:44   [memory] LOW: free RAM 3.43 GB, free commit 0.70 GB - pausing until both > 1.5 GB (close other programs to continue sooner)
+2026-12-28 21:46:59   [memory] resumed after 0.3 min: free RAM 3.26 GB, free commit 2.43 GB
+2026-12-28 21:47:25 [hands_gru_drop] epoch 3/40 loss 2.1519 52s
+2026-12-28 21:48:01   [memory] LOW: free RAM 2.34 GB, free commit 0.80 GB - pausing until both > 1.5 GB (close other programs to continue sooner)
+2026-12-28 21:50:01   [memory] resumed after 2.0 min: free RAM 3.21 GB, free commit 2.21 GB
+2026-12-28 21:50:13 [hands_gru_drop] epoch 4/40 loss 1.6657 168s
+2026-12-28 21:50:24   [memory] LOW: free RAM 2.50 GB, free commit 0.99 GB - pausing until both > 1.5 GB (close other programs to continue sooner)
+2026-12-28 21:50:39   [memory] resumed after 0.3 min: free RAM 3.60 GB, free commit 2.22 GB
+2026-12-28 21:51:05 [hands_gru_drop] epoch 5/40 loss 1.4007 52s
+2026-12-28 21:51:38 [hands_gru_drop] epoch 6/40 loss 1.2479 33s
+2026-12-28 21:52:13 [hands_gru_drop] epoch 7/40 loss 1.1710 35s
+2026-12-28 21:52:48 [hands_gru_drop] epoch 8/40 loss 1.1144 35s
+2026-12-28 21:53:36 [hands_gru_drop] epoch 9/40 loss 1.0881 48s
+2026-12-28 21:54:25 [hands_gru_drop] epoch 10/40 loss 1.0500 49s
+2026-12-28 21:55:23 [hands_gru_drop] epoch 11/40 loss 1.0373 57s
+2026-12-28 21:56:15 [hands_gru_drop] epoch 12/40 loss 1.0136 52s
+2026-12-28 21:57:35 [hands_gru_drop] epoch 13/40 loss 0.9915 81s
+2026-12-28 21:59:01 [hands_gru_drop] epoch 14/40 loss 0.9781 86s
+2026-12-28 22:00:25 [hands_gru_drop] epoch 15/40 loss 0.9639 84s
+2026-12-28 22:01:51 [hands_gru_drop] epoch 16/40 loss 0.9572 87s
+2026-12-28 22:03:11 [hands_gru_drop] epoch 17/40 loss 0.9461 80s
+2026-12-28 22:04:21 [hands_gru_drop] epoch 18/40 loss 0.9354 70s
+2026-12-28 22:05:19 [hands_gru_drop] epoch 19/40 loss 0.9280 58s
+2026-12-28 22:06:10 [hands_gru_drop] epoch 20/40 loss 0.9141 52s
+2026-12-28 22:07:02 [hands_gru_drop] epoch 21/40 loss 0.9103 52s
+2026-12-28 22:08:09 [hands_gru_drop] epoch 22/40 loss 0.9051 66s
+2026-12-28 22:10:53 [hands_gru_drop] epoch 23/40 loss 0.9031 165s
+2026-12-28 22:11:36 [hands_gru_drop] epoch 24/40 loss 0.8978 43s
+2026-12-28 22:12:18 [hands_gru_drop] epoch 25/40 loss 0.8890 41s
+2026-12-28 22:13:01 [hands_gru_drop] epoch 26/40 loss 0.8802 43s
+2026-12-28 22:13:44 [hands_gru_drop] epoch 27/40 loss 0.8753 43s
+2026-12-28 22:14:32 [hands_gru_drop] epoch 28/40 loss 0.8703 48s
+2026-12-28 22:15:09 [hands_gru_drop] epoch 29/40 loss 0.8658 37s
+2026-12-28 22:15:44 [hands_gru_drop] epoch 30/40 loss 0.8678 35s
+2026-12-28 22:16:20 [hands_gru_drop] epoch 31/40 loss 0.8666 35s
+2026-12-28 22:16:56 [hands_gru_drop] epoch 32/40 loss 0.8601 36s
+2026-12-28 22:17:31 [hands_gru_drop] epoch 33/40 loss 0.8547 35s
+2026-12-28 22:18:18 [hands_gru_drop] epoch 34/40 loss 0.8591 47s
+2026-12-28 22:18:58 [hands_gru_drop] epoch 35/40 loss 0.8540 40s
+2026-12-28 22:20:00 [hands_gru_drop] epoch 36/40 loss 0.8552 62s
+2026-12-28 22:20:56 [hands_gru_drop] epoch 37/40 loss 0.8545 55s
+2026-12-28 22:21:48 [hands_gru_drop] epoch 38/40 loss 0.8514 52s
+2026-12-28 22:23:08 [hands_gru_drop] epoch 39/40 loss 0.8502 79s
+2026-12-28 22:24:03 [hands_gru_drop] epoch 40/40 loss 0.8580 55s
+2026-12-28 22:24:03 [hands_gru_drop] done in 0.65 h -> D:\BSL_Research_Project\training\outputs_disjoint\checkpoints\final_recognizer\hands_gru_drop\final.pt
+2026-12-28 22:24:09 [hands_tf_drop] 2795 clips, signers [4, 5, 7, 12, 15, 18], epochs 40, starting at epoch 0
+2026-12-28 22:25:30 [hands_tf_drop] epoch 1/40 loss 3.7861 80s
+2026-12-28 22:26:59 [hands_tf_drop] epoch 2/40 loss 2.9648 89s
+2026-12-28 22:28:37 [hands_tf_drop] epoch 3/40 loss 2.3053 99s
+2026-12-28 22:30:10 [hands_tf_drop] epoch 4/40 loss 1.8249 93s
+2026-12-28 22:31:48 [hands_tf_drop] epoch 5/40 loss 1.4805 97s
+2026-12-28 22:33:19 [hands_tf_drop] epoch 6/40 loss 1.2560 91s
+2026-12-28 22:35:01 [hands_tf_drop] epoch 7/40 loss 1.1095 102s
+2026-12-28 22:36:53 [hands_tf_drop] epoch 8/40 loss 1.0357 112s
+2026-12-28 22:38:32 [hands_tf_drop] epoch 9/40 loss 0.9834 99s
+2026-12-28 22:40:06 [hands_tf_drop] epoch 10/40 loss 0.9514 93s
+2026-12-28 22:41:46 [hands_tf_drop] epoch 11/40 loss 0.9142 101s
+2026-12-28 22:43:25 [hands_tf_drop] epoch 12/40 loss 0.8915 98s
+2026-12-28 22:44:59 [hands_tf_drop] epoch 13/40 loss 0.8754 94s
+2026-12-28 22:46:35 [hands_tf_drop] epoch 14/40 loss 0.8604 96s
+2026-12-28 22:47:51 [hands_tf_drop] epoch 15/40 loss 0.8369 76s
+2026-12-28 22:49:02 [hands_tf_drop] epoch 16/40 loss 0.8404 71s
+2026-12-28 22:50:14 [hands_tf_drop] epoch 17/40 loss 0.8244 72s
+2026-12-28 22:51:24 [hands_tf_drop] epoch 18/40 loss 0.8144 70s
+2026-12-28 22:52:35 [hands_tf_drop] epoch 19/40 loss 0.8037 71s
+2026-12-28 22:53:45 [hands_tf_drop] epoch 20/40 loss 0.8034 70s
+2026-12-28 22:55:08 [hands_tf_drop] epoch 21/40 loss 0.8003 83s
+2026-12-28 22:56:47 [hands_tf_drop] epoch 22/40 loss 0.7892 98s
+2026-12-28 22:58:24 [hands_tf_drop] epoch 23/40 loss 0.7863 98s
+2026-12-28 22:59:29 [hands_tf_drop] epoch 24/40 loss 0.7829 65s
+2026-12-28 23:00:32 [hands_tf_drop] epoch 25/40 loss 0.7746 63s
+2026-12-28 23:01:33 [hands_tf_drop] epoch 26/40 loss 0.7767 61s
+2026-12-28 23:02:32 [hands_tf_drop] epoch 27/40 loss 0.7719 59s
+2026-12-28 23:03:32 [hands_tf_drop] epoch 28/40 loss 0.7689 59s
+2026-12-28 23:04:33 [hands_tf_drop] epoch 29/40 loss 0.7640 61s
+2026-12-28 23:05:31 [hands_tf_drop] epoch 30/40 loss 0.7628 59s
+2026-12-28 23:06:31 [hands_tf_drop] epoch 31/40 loss 0.7607 59s
+2026-12-28 23:07:29 [hands_tf_drop] epoch 32/40 loss 0.7609 58s
+2026-12-28 23:08:29 [hands_tf_drop] epoch 33/40 loss 0.7597 60s
+2026-12-28 23:09:28 [hands_tf_drop] epoch 34/40 loss 0.7605 59s
+2026-12-28 23:10:27 [hands_tf_drop] epoch 35/40 loss 0.7590 59s
+2026-12-28 23:11:26 [hands_tf_drop] epoch 36/40 loss 0.7582 58s
+2026-12-28 23:12:25 [hands_tf_drop] epoch 37/40 loss 0.7589 59s
+2026-12-28 23:13:23 [hands_tf_drop] epoch 38/40 loss 0.7573 59s
+2026-12-28 23:14:21 [hands_tf_drop] epoch 39/40 loss 0.7569 58s
+2026-12-28 23:15:20 [hands_tf_drop] epoch 40/40 loss 0.7583 59s
+2026-12-28 23:15:20 [hands_tf_drop] done in 0.85 h -> D:\BSL_Research_Project\training\outputs_disjoint\checkpoints\final_recognizer\hands_tf_drop\final.pt
+2026-12-28 23:15:20   final recognizer: ['hands_gru_drop', 'hands_tf_drop'] trained on signers [4, 5, 7, 12, 15, 18]
+2026-12-28 23:16:10 real clips of the 12 training signers: {"clips": 6510, "ci": [82.7188940092166, 78.52790885053018, 86.45686550806325], "ci_test_label_weights": [83.76154055662603, 79.6556280981514, 87.27488785726419], "by_signer": {"1": 69.23076923076923, "2": 86.52291105121293, "3": 83.01886792452831, "6": 90.67484662576688, "8": 84.03755868544602, "9": 85.82317073170732, "10": 86.68407310704961, "11": 85.99221789883269, "13": 76.00644122383254, "14": 83.03571428571429, "16": 92.78350515463917, "17": 81.89655172413794}}
+2026-12-28 23:16:20 class_mean: BT-C [96.6, 91.4, 100.0] seeds [96.6]
+2026-12-28 23:16:30 central_clip: BT-C [90.4, 82.1, 97.0] seeds [90.4]
+2026-12-28 23:16:31 random_clip_20_draws: BT-C [83.7, 79.7, 87.2] seeds [82.3, 83.0, 84.3, 84.0, 84.0, 82.6, 81.6, 85.2, 83.7, 85.6, 84.8, 84.4, 83.3, 83.8, 83.3, 83.4, 83.3, 84.8, 83.1, 83.6]
+2026-12-28 23:17:01 gnn_lstm: BT-C [91.5, 83.5, 98.3] seeds [91.5, 91.5, 91.5]
+2026-12-28 23:17:34 gcdm: BT-C [67.7, 59.5, 75.7] seeds [67.3, 68.6, 67.3]
+2026-12-28 23:18:04 gcdm_averaged: BT-C [82.4, 73.3, 90.2] seeds [83.5, 82.8, 80.9]
+2026-12-28 23:18:34 gcdm_minilm: BT-C [51.9, 43.6, 59.8] seeds [52.5, 52.0, 51.4]
+2026-12-28 23:19:04 gcdm_minilm_averaged: BT-C [65.1, 54.0, 75.4] seeds [69.3, 65.4, 60.6]
+2026-12-28 23:19:34 gcdm_clip: BT-C [45.7, 37.2, 53.9] seeds [47.7, 44.8, 44.7]
+2026-12-28 23:20:03 gcdm_clip_averaged: BT-C [55.6, 43.8, 66.4] seeds [58.3, 55.8, 52.6]
+2026-12-28 23:20:33 signllm: BT-C [45.0, 34.1, 56.2] seeds [46.5, 45.9, 42.7]
+2026-12-28 23:21:03 signllm_gated: BT-C [49.2, 38.6, 59.7] seeds [53.0, 48.1, 46.7]
+2026-12-28 23:21:04 class_mean - gnn_lstm: [5.1, 0.0, 11.5]
+2026-12-28 23:21:04 class_mean - random_clip_20_draws: [12.9, 9.1, 16.3]
+2026-12-28 23:21:04 class_mean - real: [12.8, 9.2, 16.2]
+2026-12-28 23:21:04 gnn_lstm - real: [7.7, 1.2, 13.6]
+2026-12-28 23:21:04 gnn_lstm - gcdm: [23.8, 13.7, 33.4]
+2026-12-28 23:21:04 gcdm - gcdm_minilm: [15.8, 10.1, 21.9]
+2026-12-28 23:21:04 gcdm - gcdm_clip: [22.0, 15.1, 29.5]
+2026-12-28 23:21:04 gcdm_minilm - gcdm_clip: [6.2, 2.7, 10.0]
+2026-12-28 23:21:04 signllm_gated - signllm: [4.2, -3.2, 11.8]
+2026-12-28 23:21:04 gcdm_averaged - gcdm: [14.7, 7.7, 21.7]
+2026-12-28 23:21:04 gcdm_minilm_averaged - gcdm_minilm: [13.2, 6.2, 20.0]
+2026-12-28 23:21:04 gcdm_clip_averaged - gcdm_clip: [9.9, 2.0, 17.6]
+2026-12-28 23:21:04 done

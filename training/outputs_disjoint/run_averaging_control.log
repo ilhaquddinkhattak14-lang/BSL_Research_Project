@@ -1,0 +1,14 @@
+2026-12-28 23:22:12   final recognizer: ['hands_gru_drop', 'hands_tf_drop'] trained on signers [4, 5, 7, 12, 15, 18]
+2026-12-28 23:22:38 gcdm seed 0: bt_samples=67.3338 bt_averaged=83.4882 bt_smoothed=72.6948 bt_repeated=66.5833
+2026-12-28 23:23:04 gcdm seed 1: bt_samples=68.6204 bt_averaged=82.7734 bt_smoothed=71.6941 bt_repeated=67.5661
+2026-12-28 23:23:30 gcdm seed 2: bt_samples=67.2623 bt_averaged=80.9149 bt_smoothed=70.8363 bt_repeated=69.4693
+2026-12-28 23:23:30 gcdm MEAN: {"bt_samples": 67.73886109125566, "bt_averaged": 82.39218489397189, "bt_smoothed": 71.7417202763879, "bt_repeated": 67.87288539432927, "gain_averaged_ci": [14.653323802716226, 7.744582519354605, 21.698051618889032], "gain_smoothed_ci": [4.002859185132237, -1.1991924898259287, 9.049573199864074], "gain_repeated_ci": [0.13402430307362295, -1.383917919350991, 1.5607917617669003], "averaged_minus_smoothed_ci": [10.650464617583989, 6.765080111869101, 14.936889206987235]}
+2026-12-28 23:23:55 gcdm_minilm seed 0: bt_samples=52.4660 bt_averaged=69.2638 bt_smoothed=53.3953 bt_repeated=54.6998
+2026-12-28 23:24:21 gcdm_minilm seed 1: bt_samples=51.9657 bt_averaged=65.4039 bt_smoothed=51.1794 bt_repeated=47.6680
+2026-12-28 23:24:47 gcdm_minilm seed 2: bt_samples=51.3939 bt_averaged=60.6147 bt_smoothed=50.2502 bt_repeated=51.6798
+2026-12-28 23:24:47 gcdm_minilm MEAN: {"bt_samples": 51.94186323564451, "bt_averaged": 65.09411484393614, "bt_smoothed": 51.6082916368835, "bt_repeated": 51.34917798427448, "gain_averaged_ci": [13.152251608291637, 6.236388923206894, 19.959250041504013], "gain_smoothed_ci": [-0.333571598761019, -5.066014045167376, 4.158191639385585], "gain_repeated_ci": [-0.5926852513700268, -2.9027797641749307, 1.6309790401848063], "averaged_minus_smoothed_ci": [13.485823207052656, 8.530340640345823, 18.8634422689543]}
+2026-12-28 23:25:13 gcdm_clip seed 0: bt_samples=47.6769 bt_averaged=58.3274 bt_smoothed=45.3181 bt_repeated=46.8460
+2026-12-28 23:25:38 gcdm_clip seed 1: bt_samples=44.8177 bt_averaged=55.8256 bt_smoothed=45.1751 bt_repeated=46.2563
+2026-12-28 23:26:04 gcdm_clip seed 2: bt_samples=44.6748 bt_averaged=52.6090 bt_smoothed=43.9600 bt_repeated=42.0032
+2026-12-28 23:26:04 gcdm_clip MEAN: {"bt_samples": 45.72313557302835, "bt_averaged": 55.58732427924708, "bt_smoothed": 44.81772694781987, "bt_repeated": 45.035144150583754, "gain_averaged_ci": [9.864188706218728, 1.9707822177467502, 17.56606730506138], "gain_smoothed_ci": [-0.9054086252084816, -5.287486082159211, 3.187908303039881], "gain_repeated_ci": [-0.6879914224446031, -3.594448225041455, 2.02138410245584], "averaged_minus_smoothed_ci": [10.76959733142721, 4.3322865375259285, 17.397634872971423]}
+2026-12-28 23:26:04 done
