@@ -1,0 +1,20 @@
+gnn_lstm [97.9, 93.7, 100.0] signs missed 1
+gcdm [75.1, 66.9, 82.8] signs missed 14
+gcdm_minilm [57.3, 48.3, 65.9] signs missed 26
+gcdm_clip [53.8, 44.8, 62.4] signs missed 26
+signllm [45.5, 31.9, 58.2] signs missed 34
+ar_fixed [53.3, 40.3, 66.0] signs missed 29
+gcdm_w3.0 [76.0, 67.6, 84.0] signs missed 15
+gcdm_minilm_w2.5 [61.2, 52.1, 69.9] signs missed 21
+gcdm_clip_w2.5 [54.9, 45.3, 64.0] signs missed 27
+gnn_lstm - ar_fixed [44.6, 32.1, 57.3]
+gcdm - ar_fixed [21.7, 11.6, 32.5]
+gcdm_minilm - ar_fixed [4.0, -8.1, 15.9]
+gcdm_clip - ar_fixed [0.5, -11.5, 12.5]
+signllm - ar_fixed [-7.9, -17.8, 1.3]
+gcdm_w3.0 - ar_fixed [22.7, 12.7, 33.3]
+gcdm_minilm_w2.5 - ar_fixed [7.9, -4.5, 19.8]
+gcdm_clip_w2.5 - ar_fixed [1.6, -10.9, 13.7]
+gcdm_w3.0 - base [0.9, -1.6, 3.3]
+gcdm_minilm_w2.5 - base [3.9, 1.8, 6.1]
+gcdm_clip_w2.5 - base [1.1, -1.0, 3.0]

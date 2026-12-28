@@ -1,0 +1,29 @@
+2026-12-28 01:22:49   final recognizer: ['hands_gru_drop', 'hands_tf_drop'] trained on signers [1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18]
+2026-12-28 01:24:06   reference (real test videos): {"recognizer_test_top1": 0.8491779842744818, "recognizer_test_top5": 0.9413867047891351, "dtw_mje_all": 0.17573232657923615, "dtw_mje_hands": 0.1849034468382756, "fid": 3.8286529229769313, "diversity": 0.10391711604066711, "right_hand_presence": 0.6529999106504646, "left_hand_presence": 0.311483649035025}
+2026-12-28 01:25:33 [TEST signllm_gated] bt_top1=0.6612 bt_top5=0.9578 dtw_mje_all=0.1642 dtw_mje_hands=0.1953 fid=10.8836 diversity=0.0000 right_hand_presence=0.9085 left_hand_presence=0.4653 bt2_top1=0.5332 bt2_top5=0.8177
+2026-12-28 01:25:37 AR one-step validation MSE {'model': 0.6006181456958658, 'copy_previous_frame': 0.057855410182997766}
+2026-12-28 01:30:22 [VAL gcdm w=1.0] BT-A=0.5774 BT-B=0.5193
+2026-12-28 01:35:03 [VAL gcdm w=1.5] BT-A=0.8009 BT-B=0.7099
+2026-12-28 01:39:41 [VAL gcdm w=2.0] BT-A=0.8653 BT-B=0.7450
+2026-12-28 01:44:18 [VAL gcdm w=2.5] BT-A=0.8818 BT-B=0.7529
+2026-12-28 01:48:55 [VAL gcdm w=3.0] BT-A=0.8875 BT-B=0.7529
+2026-12-28 01:53:33 [VAL gcdm w=4.0] BT-A=0.8718 BT-B=0.7292
+2026-12-28 01:58:10 [VAL gcdm w=5.0] BT-A=0.8374 BT-B=0.7063
+2026-12-28 02:03:57 [TEST gcdm_w3.0] bt_top1=0.8956 bt_top5=0.9878 dtw_mje_all=0.2213 dtw_mje_hands=0.2101 fid=11.1125 diversity=0.1983 right_hand_presence=0.8161 left_hand_presence=0.4498 bt2_top1=0.7598 bt2_top5=0.9492
+2026-12-28 02:08:38 [VAL gcdm_minilm w=1.0] BT-A=0.4771 BT-B=0.3274
+2026-12-28 02:13:18 [VAL gcdm_minilm w=1.5] BT-A=0.6554 BT-B=0.4835
+2026-12-28 02:18:04 [VAL gcdm_minilm w=2.0] BT-A=0.6991 BT-B=0.5702
+2026-12-28 02:22:45 [VAL gcdm_minilm w=2.5] BT-A=0.7106 BT-B=0.6082
+2026-12-28 02:27:30 [VAL gcdm_minilm w=3.0] BT-A=0.6999 BT-B=0.6246
+2026-12-28 02:32:13 [VAL gcdm_minilm w=4.0] BT-A=0.6920 BT-B=0.6282
+2026-12-28 02:36:56 [VAL gcdm_minilm w=5.0] BT-A=0.6798 BT-B=0.6261
+2026-12-28 02:42:50 [TEST gcdm_minilm_w2.5] bt_top1=0.7148 bt_top5=0.9285 dtw_mje_all=0.2194 dtw_mje_hands=0.2453 fid=10.5095 diversity=0.1841 right_hand_presence=0.8221 left_hand_presence=0.4491 bt2_top1=0.6119 bt2_top5=0.8606
+2026-12-28 02:47:28 [VAL gcdm_clip w=1.0] BT-A=0.4448 BT-B=0.3324
+2026-12-28 02:52:06 [VAL gcdm_clip w=1.5] BT-A=0.6196 BT-B=0.4692
+2026-12-28 02:56:46 [VAL gcdm_clip w=2.0] BT-A=0.6683 BT-B=0.5372
+2026-12-28 03:01:26 [VAL gcdm_clip w=2.5] BT-A=0.6841 BT-B=0.5530
+2026-12-28 03:06:05 [VAL gcdm_clip w=3.0] BT-A=0.6805 BT-B=0.5652
+2026-12-28 03:10:42 [VAL gcdm_clip w=4.0] BT-A=0.6662 BT-B=0.5666
+2026-12-28 03:15:21 [VAL gcdm_clip w=5.0] BT-A=0.6468 BT-B=0.5681
+2026-12-28 03:21:11 [TEST gcdm_clip_w2.5] bt_top1=0.6798 bt_top5=0.8978 dtw_mje_all=0.2179 dtw_mje_hands=0.2422 fid=10.6222 diversity=0.1867 right_hand_presence=0.7952 left_hand_presence=0.4612 bt2_top1=0.5490 bt2_top5=0.8506
+2026-12-28 03:21:11 done

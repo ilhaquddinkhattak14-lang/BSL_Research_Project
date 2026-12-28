@@ -1,5 +1,7 @@
 # BSL (BdSLW60) sign language production: comparison of the five G2 PSL models
 
+> Added 28 December 2026: these are development results, because the test signers influenced the choice of the diffusion target. The SignLLM-inspired score contains a rollout error (corrected: 53.3%), and a class-mean baseline without training scores 100%. See `MODEL_RESULTS.md`, section 13.
+
 Generated 2026-12-14 05:01. Config: `training/config.toml`.
 
 ## Setup

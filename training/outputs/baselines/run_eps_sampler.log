@@ -1,0 +1,11 @@
+2026-12-28 00:43:31   final recognizer: ['hands_gru_drop', 'hands_tf_drop'] trained on signers [1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18]
+2026-12-28 00:43:31 clean validation coordinates: SD 1.164
+2026-12-28 00:48:22 [eps start=999] btA=0.0201 btB=0.0165 sd=5.2262 clamp_first=0.9996 clamp_last=0.5239 error_factor=20291.1694
+2026-12-28 00:53:10 [eps start=980] btA=0.0201 btB=0.0165 sd=4.9287 clamp_first=0.7625 clamp_last=0.4285 error_factor=33.7619
+2026-12-28 00:58:01 [eps start=950] btA=0.0222 btB=0.0179 sd=4.3933 clamp_first=0.4617 clamp_last=0.2951 error_factor=13.0697
+2026-12-28 01:03:39 [eps start=900] btA=0.0201 btB=0.0208 sd=3.5443 clamp_first=0.1883 clamp_last=0.1426 error_factor=6.4299
+2026-12-28 01:08:23 [x0 start=999] btA=0.8653 btB=0.7450 sd=1.1427 clamp_first=0.0000 clamp_last=0.0014 error_factor=20291.1694
+2026-12-28 01:13:06 [x0 start=980] btA=0.8209 btB=0.7371 sd=0.8932 clamp_first=0.0003 clamp_last=0.0008 error_factor=33.7619
+2026-12-28 01:17:48 [x0 start=950] btA=0.5903 btB=0.5638 sd=0.5687 clamp_first=0.0007 clamp_last=0.0001 error_factor=13.0697
+2026-12-28 01:22:29 [x0 start=900] btA=0.3095 btB=0.2643 sd=0.4087 clamp_first=0.0004 clamp_last=0.0000 error_factor=6.4299
+2026-12-28 01:22:29 done

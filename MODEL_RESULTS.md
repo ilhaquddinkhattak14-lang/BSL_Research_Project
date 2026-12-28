@@ -1,10 +1,12 @@
 # Model training results: sign language production on BdSLW60
 
-Five sign language production (SLP) models were trained to generate Bangla Sign Language poses from a sign label, and tested on three signers they never saw. Every number below comes from the result files in [`training/outputs/results/`](training/outputs/results/); nothing was tuned on the test signers.
+Five sign language production (SLP) models were trained to generate Bangla Sign Language poses from a sign label, and compared with clips of three signers whose videos were not used for training. Every number below comes from the result files in [`training/outputs/results/`](training/outputs/results/).
+
+> **Correction, 28 December 2026.** Earlier versions of this file said that nothing was tuned on the test signers and that they were used once. That was wrong. The noise-prediction run was scored on the test signers on 13 December 2026, and that score led to the change of diffusion target; pilot checkpoints and the later tests below were also scored on them. **All results are therefore development results, not an independent test.** A class-mean baseline without any training scores as well as the best model (section 13).
 
 | | |
 |---|---|
-| **Best model** | **GNN-LSTM**: 97.9% back-translation accuracy on unseen signers (95% CI [93.7, 100.0]) |
+| **Best trained model** | **GNN-LSTM**: 97.9% back-translation accuracy (95% CI [93.7, 100.0]). The mean training pose of each sign, without training, reaches 100% |
 | Real test videos, same recognizer | 93.1% |
 | Chance level | 1.7% (1 in 60) |
 | Run finished | 2026-12-14 05:01, CPU only (Intel i7-8550U, 4 threads) |
@@ -17,7 +19,7 @@ Five sign language production (SLP) models were trained to generate Bangla Sign 
 |---|---|---|---|
 | Train | U1, U2, U3, U6, U8, U9, U10, U11, U13, U14, U16, U17 (12) | 6,510 | Training all models |
 | Validation | U5, U12, U18 (3) | 1,396 | Model and evaluator selection only |
-| Test | U4, U7, U15 (3) | 1,399 | Final results, used once |
+| Test | U4, U7, U15 (3) | 1,399 | Development results; scored more than once and used in one design decision |
 | **Total** | **18** | **9,305** | 9,307 videos, 2 exact duplicates removed (SHA-256) |
 
 | Item | Value |
@@ -98,7 +100,9 @@ Each model family has its own loss, so losses can be compared within a row, not 
 | GCDM + CLIP | 1.062 | 0.437 | 0.408 | 0.392 | 0.387 | 0.384 |
 | SignLLM-style Transformer | 0.913 | 0.583 | 0.548 | 0.542 | 0.544 | 0.545 |
 
-## 4. Test results (3 unseen signers, 1,399 clips)
+## 4. Development results (3 signers not used for training, 1,399 clips, seed 0)
+
+The SignLLM-style row uses the original rollout, which contained an error. The corrected score is 53.3% (section 13).
 
 | Rank | Model | BT-B top-1 [95% CI] | BT-B top-5 | BT-A top-1 [95% CI] | BT-A top-5 | DTW-MJE all ↓ | DTW-MJE hands ↓ | FID ↓ | Diversity | Right hand shown | Left hand shown |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -120,7 +124,7 @@ Each model family has its own loss, so losses can be compared within a row, not 
 
 \* Real-to-real: a test clip against a training clip of the same sign by another signer. \*\* Real validation clips against real test clips.
 
-- **GNN-LSTM vs GCDM:** the BT-B difference is 22.9 points, 95% CI [13.6, 32.2], so GNN-LSTM is better beyond chance.
+- **GNN-LSTM vs GCDM:** the BT-B difference is 22.9 points, 95% CI [13.6, 32.2], so the difference is not explained by the choice of signs. GNN-LSTM is not better than the class mean (section 13).
 - **GNN-LSTM above real videos (97.9% vs 93.1%)** does not mean it signs better than people: it produces one clean, average sequence per sign (diversity 0), which is easy to recognise. Real people sign with variation.
 - The ranking is the same under both recognizers.
 
@@ -148,7 +152,7 @@ GNN-LSTM and the SignLLM-style model are deterministic: all test clips of a sign
 
 ## 7. The recognizers used to score the models
 
-Both recognizers were trained on real videos only and never saw the test signers.
+Both recognizers were trained on real videos only, and no test signer was in their training data.
 
 | Recognizer | Used for | Architecture | Parameters | Trained on | Epochs | Validation top-1 | Training time |
 |---|---|---|---|---|---|---|---|
@@ -270,7 +274,39 @@ Model weights, generated sequences and landmark files are not included: the data
 
 ## 12. Limitations
 
-- One training run (seed 0) per model and three test signers; small differences between the lower-ranked models may not be meaningful.
+- Sections 4 to 10 use one training run (seed 0) per model and three test signers; small differences between the lower-ranked models may not be meaningful.
 - Word level only (60 signs). Results are not comparable with the original papers, which use other datasets and metrics.
 - Accuracy is automatic. No Deaf signers have rated the generated signing yet.
 - The recognizers use the same MediaPipe landmarks as the generators, so they share their errors.
+
+## 13. Baselines and later tests (28 December 2026)
+
+Sources: [`training/outputs/baselines/`](training/outputs/baselines/) and [`training/outputs_seeds/`](training/outputs_seeds/). Each script states its protocol at the top.
+
+| Sequence | BT-B top-1 | BT-A top-1 | DTW-MJE all | FID |
+|---|---|---|---|---|
+| Class mean of the training clips (no training) | 100.0% | 100.0% | 0.120 | 7.54 |
+| Central training clip (no training)* | 100.0% | 100.0% | 0.139 | 6.36 |
+| Random training clip (no training)* | 100.0% | 100.0% | 0.176 | 3.96 |
+| GNN-LSTM | 97.9% | 100.0% | 0.123 | 7.45 |
+| SignLLM-style, corrected rollout | 53.3% [40.3, 66.0] | 66.1% | 0.164 | 10.88 |
+
+\* Optimistic: the recognizers were trained on these clips.
+
+- **GNN-LSTM is close to the class mean** (0.015 shoulder widths on average; real training clips: 0.142). It shows no benefit over averaging.
+- **Rollout error.** `ARTransformer.generate` feeds back unconstrained coordinates of absent joints. `run_fixes.py` and `run_seeds.py` contain the corrected rollout; the original function is kept so that the first results can be reproduced.
+- **Averaging** the stored diffusion samples of each sign raises BT-B (GCDM 75.1 to 83.6%) and lowers DTW-MJE (0.200 to 0.155) but worsens FID (7.67 to 11.26).
+- **Guidance** selected on validation labels (3 for GCDM, 2.5 for the text variants) changes BT-B by +0.9, +3.9 and +1.1 points and worsens DTW-MJE and FID.
+- **Noise prediction** stays at chance when sampling starts at t = 980, 950 or 900 instead of 999.
+
+### Second training seed
+
+| Model | BT-B, seed 0 | BT-B, seed 1 |
+|---|---|---|
+| GNN-LSTM | 97.9% | 97.9% |
+| GCDM | 75.1% | 75.1% |
+| SignLLM-style, corrected rollout | 53.3% | 62.6% |
+| GCDM + MiniLM | 57.3% | 56.7% |
+| GCDM + CLIP | 53.8% | 50.6% |
+
+A third seed is being trained. Seeds change the order of the lower-ranked models.

@@ -258,8 +258,9 @@ def train_generator(name, run_dir, model, diff, data, enc, aug, cfg, log):
         t0 = time.time()
         for g in opt.param_groups:
             g["lr"] = lr_at(epoch, epochs, tc["lr"], tc["warmup_epochs"])
-        rng = np.random.default_rng(2000 + epoch)
-        torch.manual_seed(2000 + epoch)
+        base = 2000 + 1_000_000 * cfg["runtime"]["seed"]        # seed 0 = the original runs
+        rng = np.random.default_rng(base + epoch)
+        torch.manual_seed(base + epoch)
         model.train()
         tot, nb = 0.0, 0
         for idx in batches(len(train), tc["batch_size"], rng):

@@ -17,6 +17,12 @@ validation/
 *.npy
 *.npz
 
+# Images that show the signers of the dataset (kept locally only)
+extracted_frames/
+visualizations/before_after_*
+visualizations/trim_review/
+reports/BSL_Preprocessing_Research_Report.docx
+
 # Run logs
 logs/
 
@@ -25,7 +31,13 @@ train_env/
 training/data/*.npz
 training/outputs*/checkpoints/
 training/outputs*/generated/
+training/outputs_seeds/*/checkpoints/
+training/outputs_seeds/*/generated/
 training/outputs_smoke/
+training/outputs_seeds_smoke/
+training/outputs_seeds/console.log
+training/outputs_seeds/run_seeds.log
+training/outputs_seeds/supervisor.log
 training/outputs_console.log
 training/**/*.pt
 training/outputs*/run.lock

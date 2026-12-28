@@ -6,7 +6,7 @@ This project applies the preprocessing methodology documented in `psl.docx` (Pak
 
 ## Sign production models: results
 
-Five sign language production models were trained on the preprocessed data and tested on three unseen signers. The best, **GNN-LSTM, reaches 97.9% back-translation accuracy** (real test videos: 93.1%).
+Five sign language production models were trained on the preprocessed data and scored against clips of three signers whose videos were not used for training. The best trained model, **GNN-LSTM, reaches 97.9% back-translation accuracy** (real clips: 93.1%). **The mean training pose of each sign reaches 100% without any training**, so this score does not show an advantage of the model. These are development results: the test signers influenced one design decision and were scored more than once.
 
 | Model | Accuracy (BT-B top-1) | Parameters | Training time |
 |---|---|---|---|
@@ -14,7 +14,8 @@ Five sign language production models were trained on the preprocessed data and t
 | GCDM (diffusion) | 75.1% | 0.67 M | 1.9 h |
 | GCDM + MiniLM | 57.3% | 0.73 M | 1.3 h |
 | GCDM + CLIP | 53.8% | 0.75 M | 1.5 h |
-| SignLLM-style Transformer | 45.5% | 0.64 M | 4.6 h |
+| SignLLM-style Transformer (corrected rollout; originally 45.5%) | 53.3% | 0.64 M | 4.6 h |
+| *Class mean of the training clips* | *100%* | *0* | *none* |
 
 All tables (data split, model parameters, training settings and losses, test metrics, per-sign and per-signer accuracy, recognizers) are in [MODEL_RESULTS.md](MODEL_RESULTS.md). The code is in [training/](training/).
 
@@ -70,9 +71,9 @@ Processing runs on the CPU with parallel worker processes. This machine has no C
 | `keypoints/` | NPZ per sample: `clean_extraction_raw`, `clean_extraction_trimmed_30`, `clean_extraction_normalized_shoulder` |
 | `preprocessed_dataset/` | `bsl_preprocessed_master.h5` |
 | `train/`, `validation/`, `test/` | `bsl_<split>.h5` and `<split>_index.csv` |
-| `extracted_frames/` | Sample original frames used in the visual checks |
-| `visualizations/` | Before/after figures, trim review sheets, statistics charts |
-| `reports/` | QC/audit JSON and CSV files, plus the research report |
+| `extracted_frames/` | Sample original frames used in the visual checks. Not published, because they show the signers. |
+| `visualizations/` | Statistics charts. The before/after figures and trim review sheets show the signers and are not published. |
+| `reports/` | QC/audit JSON and CSV files, plus the research report (not published, because it contains images of the signers) |
 | `logs/` | `pipeline.log`, `cleaning_log.csv`, `extraction_log.csv` |
 | `scripts/` | Pipeline stages 00-14 and `common.py` |
 | `models/` | `holistic_landmarker.task` (the same file the PSL project used) |
@@ -110,6 +111,4 @@ Before you train:
 - Build fixed-length or padded inputs inside your training code. Do not change the master H5.
 - Pass the detection mask to the model.
 - Use only meaning-preserving augmentation, in training only. A horizontal flip must also swap the left and right hand arrays.
-- Look at the test split only once, for final evaluation.
-
-No model has been trained in this project. It does not report any accuracy figures.
+- Keep the test split for one final evaluation. The generators in `training/` did not follow this rule (see [MODEL_RESULTS.md](MODEL_RESULTS.md)).

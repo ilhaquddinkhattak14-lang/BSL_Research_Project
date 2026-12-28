@@ -1,0 +1,69 @@
+2026-12-28 00:21:21   final recognizer: ['hands_gru_drop', 'hands_tf_drop'] trained on signers [1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18]
+2026-12-28 00:23:08 [gnn_lstm] btA=1.0000 btB=0.9793 dtw_real=0.1227 dtw_real_hands=0.1360 dtw_both=0.1179 coverage=0.9894 dtw_both_hands=0.1219 coverage_hands=0.9648 flag_agree_left=0.8172 flag_agree_right=0.6740 btA_common=1.0000 btB_common=0.9793 btA_realflags=0.9650 btB_realflags=0.9471
+2026-12-28 00:24:45 [signllm] btA=0.5004 btB=0.4546 dtw_real=0.1951 dtw_real_hands=0.2034 dtw_both=0.1769 coverage=0.9583 dtw_both_hands=0.1736 coverage_hands=0.9264 flag_agree_left=0.7633 flag_agree_right=0.6462 btA_common=0.4932 btB_common=0.4782 btA_realflags=0.4896 btB_realflags=0.4375
+2026-12-28 00:26:13 [gcdm] btA=0.8649 btB=0.7505 dtw_real=0.2004 dtw_real_hands=0.1927 dtw_both=0.1781 coverage=0.9418 dtw_both_hands=0.1277 coverage_hands=0.8074 flag_agree_left=0.7821 flag_agree_right=0.6547 btA_common=0.8885 btB_common=0.7720 btA_realflags=0.8320 btB_realflags=0.7498
+2026-12-28 00:28:04 [gcdm_minilm] btA=0.7084 btB=0.5733 dtw_real=0.2075 dtw_real_hands=0.2244 dtw_both=0.1864 coverage=0.9457 dtw_both_hands=0.1593 coverage_hands=0.8205 flag_agree_left=0.7777 flag_agree_right=0.6441 btA_common=0.7584 btB_common=0.5940 btA_realflags=0.7227 btB_realflags=0.5690
+2026-12-28 00:30:32 [gcdm_clip] btA=0.6669 btB=0.5382 dtw_real=0.2078 dtw_real_hands=0.2242 dtw_both=0.1867 coverage=0.9404 dtw_both_hands=0.1596 coverage_hands=0.8029 flag_agree_left=0.7763 flag_agree_right=0.6425 btA_common=0.7076 btB_common=0.5640 btA_realflags=0.6969 btB_realflags=0.5482
+2026-12-28 00:33:00 [class_mean] btA=1.0000 btB=1.0000 dtw_real=0.1204 dtw_real_hands=0.1317 dtw_both=0.1139 coverage=0.9884 dtw_both_hands=0.1113 coverage_hands=0.9615 flag_agree_left=0.8186 flag_agree_right=0.6747 btA_common=1.0000 btB_common=1.0000 btA_realflags=0.9714 btB_realflags=0.9793
+2026-12-28 00:36:09 [medoid_clip] btA=1.0000 btB=1.0000 dtw_real=0.1390 dtw_real_hands=0.1544 dtw_both=0.1228 coverage=0.9670 dtw_both_hands=0.1040 coverage_hands=0.9032 flag_agree_left=0.8254 flag_agree_right=0.6775 btA_common=1.0000 btB_common=1.0000 btA_realflags=0.9621 btB_realflags=0.9643
+2026-12-28 00:39:06 [random_clip] btA=1.0000 btB=1.0000 dtw_real=0.1757 dtw_real_hands=0.1849 dtw_both=0.1560 coverage=0.9541 dtw_both_hands=0.1184 coverage_hands=0.8689 flag_agree_left=0.7947 flag_agree_right=0.6615 btA_common=0.9979 btB_common=0.9936 btA_realflags=0.9535 btB_realflags=0.9700
+2026-12-28 00:39:18 [flags_only] {'btA': 0.032165832737669764, 'btB': 0.016440314510364547}
+2026-12-28 00:40:36 [gcdm_averaged] btA=0.9028 btB=0.8363 dtw_real=0.1551 dtw_real_hands=0.1697 fid=11.2622
+2026-12-28 00:41:55 [gcdm_minilm_averaged] btA=0.8721 btB=0.7098 dtw_real=0.1604 dtw_real_hands=0.1843 fid=11.9152
+2026-12-28 00:43:14 [gcdm_clip_averaged] btA=0.8570 btB=0.6026 dtw_real=0.1626 dtw_real_hands=0.1891 fid=11.8180
+2026-12-28 00:43:14 BT-B gnn_lstm - signllm: [52.47, 39.9, 65.89]
+2026-12-28 00:43:14 BT-B gnn_lstm - gcdm: [22.87, 13.65, 32.23]
+2026-12-28 00:43:14 BT-B gnn_lstm - gcdm_minilm: [40.6, 30.94, 50.33]
+2026-12-28 00:43:14 BT-B gnn_lstm - gcdm_clip: [44.1, 34.68, 53.73]
+2026-12-28 00:43:14 BT-B gnn_lstm - class_mean: [-2.07, -6.35, 0.0]
+2026-12-28 00:43:14 BT-B gnn_lstm - medoid_clip: [-2.07, -6.35, 0.0]
+2026-12-28 00:43:14 BT-B gnn_lstm - random_clip: [-2.07, -6.35, 0.0]
+2026-12-28 00:43:14 BT-B gnn_lstm - gcdm_averaged: [14.3, 4.1, 25.09]
+2026-12-28 00:43:14 BT-B gnn_lstm - gcdm_minilm_averaged: [26.95, 16.43, 38.65]
+2026-12-28 00:43:14 BT-B gnn_lstm - gcdm_clip_averaged: [37.67, 25.5, 50.58]
+2026-12-28 00:43:14 BT-B signllm - gcdm: [-29.59, -40.99, -18.84]
+2026-12-28 00:43:14 BT-B signllm - gcdm_minilm: [-11.87, -22.99, -0.35]
+2026-12-28 00:43:14 BT-B signllm - gcdm_clip: [-8.36, -20.27, 3.7]
+2026-12-28 00:43:14 BT-B signllm - class_mean: [-54.54, -68.06, -41.82]
+2026-12-28 00:43:14 BT-B signllm - medoid_clip: [-54.54, -68.06, -41.82]
+2026-12-28 00:43:14 BT-B signllm - random_clip: [-54.54, -68.06, -41.82]
+2026-12-28 00:43:14 BT-B signllm - gcdm_averaged: [-38.17, -51.52, -25.47]
+2026-12-28 00:43:14 BT-B signllm - gcdm_minilm_averaged: [-25.52, -37.96, -13.21]
+2026-12-28 00:43:14 BT-B signllm - gcdm_clip_averaged: [-14.8, -28.32, -1.29]
+2026-12-28 00:43:14 BT-B gcdm - gcdm_minilm: [17.73, 10.64, 25.32]
+2026-12-28 00:43:14 BT-B gcdm - gcdm_clip: [21.23, 13.95, 29.24]
+2026-12-28 00:43:14 BT-B gcdm - class_mean: [-24.95, -33.11, -17.16]
+2026-12-28 00:43:14 BT-B gcdm - medoid_clip: [-24.95, -33.11, -17.16]
+2026-12-28 00:43:14 BT-B gcdm - random_clip: [-24.95, -33.11, -17.16]
+2026-12-28 00:43:14 BT-B gcdm - gcdm_averaged: [-8.58, -15.4, -1.7]
+2026-12-28 00:43:14 BT-B gcdm - gcdm_minilm_averaged: [4.07, -5.33, 14.47]
+2026-12-28 00:43:14 BT-B gcdm - gcdm_clip_averaged: [14.8, 3.44, 26.63]
+2026-12-28 00:43:14 BT-B gcdm_minilm - gcdm_clip: [3.5, -0.14, 7.52]
+2026-12-28 00:43:14 BT-B gcdm_minilm - class_mean: [-42.67, -51.7, -34.06]
+2026-12-28 00:43:14 BT-B gcdm_minilm - medoid_clip: [-42.67, -51.7, -34.06]
+2026-12-28 00:43:14 BT-B gcdm_minilm - random_clip: [-42.67, -51.7, -34.06]
+2026-12-28 00:43:14 BT-B gcdm_minilm - gcdm_averaged: [-26.3, -35.93, -17.12]
+2026-12-28 00:43:14 BT-B gcdm_minilm - gcdm_minilm_averaged: [-13.65, -22.4, -4.7]
+2026-12-28 00:43:14 BT-B gcdm_minilm - gcdm_clip_averaged: [-2.93, -11.06, 5.86]
+2026-12-28 00:43:14 BT-B gcdm_clip - class_mean: [-46.18, -55.21, -37.64]
+2026-12-28 00:43:14 BT-B gcdm_clip - medoid_clip: [-46.18, -55.21, -37.64]
+2026-12-28 00:43:14 BT-B gcdm_clip - random_clip: [-46.18, -55.21, -37.64]
+2026-12-28 00:43:14 BT-B gcdm_clip - gcdm_averaged: [-29.81, -39.68, -20.24]
+2026-12-28 00:43:14 BT-B gcdm_clip - gcdm_minilm_averaged: [-17.16, -26.7, -7.37]
+2026-12-28 00:43:14 BT-B gcdm_clip - gcdm_clip_averaged: [-6.43, -13.98, 1.29]
+2026-12-28 00:43:14 BT-B class_mean - medoid_clip: [0.0, 0.0, 0.0]
+2026-12-28 00:43:14 BT-B class_mean - random_clip: [0.0, 0.0, 0.0]
+2026-12-28 00:43:14 BT-B class_mean - gcdm_averaged: [16.37, 7.58, 26.15]
+2026-12-28 00:43:15 BT-B class_mean - gcdm_minilm_averaged: [29.02, 18.07, 40.98]
+2026-12-28 00:43:15 BT-B class_mean - gcdm_clip_averaged: [39.74, 27.44, 52.46]
+2026-12-28 00:43:15 BT-B medoid_clip - random_clip: [0.0, 0.0, 0.0]
+2026-12-28 00:43:15 BT-B medoid_clip - gcdm_averaged: [16.37, 7.58, 26.15]
+2026-12-28 00:43:15 BT-B medoid_clip - gcdm_minilm_averaged: [29.02, 18.07, 40.98]
+2026-12-28 00:43:15 BT-B medoid_clip - gcdm_clip_averaged: [39.74, 27.44, 52.46]
+2026-12-28 00:43:15 BT-B random_clip - gcdm_averaged: [16.37, 7.58, 26.15]
+2026-12-28 00:43:15 BT-B random_clip - gcdm_minilm_averaged: [29.02, 18.07, 40.98]
+2026-12-28 00:43:15 BT-B random_clip - gcdm_clip_averaged: [39.74, 27.44, 52.46]
+2026-12-28 00:43:15 BT-B gcdm_averaged - gcdm_minilm_averaged: [12.65, 1.43, 24.86]
+2026-12-28 00:43:15 BT-B gcdm_averaged - gcdm_clip_averaged: [23.37, 10.52, 36.4]
+2026-12-28 00:43:15 BT-B gcdm_minilm_averaged - gcdm_clip_averaged: [10.72, -0.86, 22.86]
+2026-12-28 00:43:15 done
