@@ -1,0 +1,83 @@
+{
+  "seed0_lstm_distance_to_class_mean": 0.015294383810768348,
+  "seed0_gcdm": {
+    "btB_samples": 0.7505360972122945,
+    "btB_averaged": 0.8363116511794139,
+    "btA_averaged": 0.9027877055039314,
+    "dtw_averaged": 0.1550875972269713,
+    "fid_averaged": 11.262219632553613
+  },
+  "seed0_gcdm_minilm": {
+    "btB_samples": 0.5732666190135811,
+    "btB_averaged": 0.7097927090779128,
+    "btA_averaged": 0.8720514653323803,
+    "dtw_averaged": 0.16035061296784103,
+    "fid_averaged": 11.915197755941279
+  },
+  "seed0_gcdm_clip": {
+    "btB_samples": 0.538241601143674,
+    "btB_averaged": 0.6025732666190136,
+    "btA_averaged": 0.8570407433881344,
+    "dtw_averaged": 0.16261089977902723,
+    "fid_averaged": 11.817964844009026
+  },
+  "seed1_lstm_distance_to_class_mean": 0.015205637206261903,
+  "seed1_gcdm": {
+    "btB_samples": 0.7512508934953538,
+    "btB_averaged": 0.8355968548963545,
+    "btA_averaged": 0.8620443173695497,
+    "dtw_averaged": 0.15956527043600674,
+    "fid_averaged": 11.544017286766532
+  },
+  "seed1_gcdm_minilm": {
+    "btB_samples": 0.5668334524660472,
+    "btB_averaged": 0.6704789135096497,
+    "btA_averaged": 0.8341672623302359,
+    "dtw_averaged": 0.16540594378135556,
+    "fid_averaged": 11.649642559711669
+  },
+  "seed1_gcdm_clip": {
+    "btB_samples": 0.5060757684060043,
+    "btB_averaged": 0.557541100786276,
+    "btA_averaged": 0.810578984989278,
+    "dtw_averaged": 0.16879162833262087,
+    "fid_averaged": 11.865149560154524
+  },
+  "seed2_lstm_distance_to_class_mean": 0.015022216093743044,
+  "seed2_gcdm": {
+    "btB_samples": 0.7583988563259471,
+    "btB_averaged": 0.8205861329521087,
+    "btA_averaged": 0.8363116511794139,
+    "dtw_averaged": 0.1592255812306735,
+    "fid_averaged": 11.361960660350931
+  },
+  "seed2_gcdm_minilm": {
+    "btB_samples": 0.559685489635454,
+    "btB_averaged": 0.6268763402430307,
+    "btA_averaged": 0.825589706933524,
+    "dtw_averaged": 0.16837913670930388,
+    "fid_averaged": 12.067786627348044
+  },
+  "seed2_gcdm_clip": {
+    "btB_samples": 0.5017869907076483,
+    "btB_averaged": 0.6075768406004288,
+    "btA_averaged": 0.7541100786275912,
+    "dtw_averaged": 0.16405913985181114,
+    "fid_averaged": 11.732604959000685
+  },
+  "gcdm_gain_mean_ci": [
+    7.743626399809389,
+    1.3420630306124386,
+    14.031466897204545
+  ],
+  "gcdm_minilm_gain_mean_ci": [
+    10.245413390517037,
+    3.761644478579964,
+    16.450353444024326
+  ],
+  "gcdm_clip_gain_mean_ci": [
+    7.386228258279724,
+    1.1328030850807427,
+    13.609909312055823
+  ]
+}

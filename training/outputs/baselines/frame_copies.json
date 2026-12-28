@@ -1,0 +1,12 @@
+{
+  "clips": 9305,
+  "frames": 414020,
+  "every_second": 1631,
+  "every_fifth": 4243,
+  "share_clips": 0.6312735088662009,
+  "ratios_between_0.25_and_0.40": 0,
+  "share_frames": 0.18057485145645139,
+  "share_frames_training": 0.1454822431686185,
+  "share_frames_validation": 0.28812074424252937,
+  "share_frames_test": 0.2215838610694
+}

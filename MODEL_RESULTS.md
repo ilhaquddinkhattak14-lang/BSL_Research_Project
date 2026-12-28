@@ -299,14 +299,19 @@ Sources: [`training/outputs/baselines/`](training/outputs/baselines/) and [`trai
 - **Guidance** selected on validation labels (3 for GCDM, 2.5 for the text variants) changes BT-B by +0.9, +3.9 and +1.1 points and worsens DTW-MJE and FID.
 - **Noise prediction** stays at chance when sampling starts at t = 980, 950 or 900 instead of 999.
 
-### Second training seed
+### Three training seeds
 
-| Model | BT-B, seed 0 | BT-B, seed 1 |
-|---|---|---|
-| GNN-LSTM | 97.9% | 97.9% |
-| GCDM | 75.1% | 75.1% |
-| SignLLM-style, corrected rollout | 53.3% | 62.6% |
-| GCDM + MiniLM | 57.3% | 56.7% |
-| GCDM + CLIP | 53.8% | 50.6% |
+Mean ± standard deviation over seeds 0, 1 and 2. Interval: 95% bootstrap over signs, for the seed mean. Source: `training/outputs_seeds/seeds_stats.json`.
 
-A third seed is being trained. Seeds change the order of the lower-ranked models.
+| Model | BT-B, seeds 0 / 1 / 2 | BT-B mean [95% interval] | BT-A mean | DTW-MJE all | FID |
+|---|---|---|---|---|---|
+| GNN-LSTM | 97.9 / 97.9 / 97.9 | 97.9 ± 0.0 [93.7, 100.0] | 100.0 ± 0.0 | 0.123 ± 0.000 | 7.45 ± 0.00 |
+| GCDM | 75.1 / 75.1 / 75.8 | 75.3 ± 0.5 [67.4, 82.7] | 85.5 ± 1.1 | 0.201 ± 0.002 | 7.65 ± 0.02 |
+| GCDM + MiniLM | 57.3 / 56.7 / 56.1 | 56.7 ± 0.6 [47.8, 65.3] | 70.6 ± 1.7 | 0.208 ± 0.002 | 8.10 ± 0.19 |
+| GCDM + CLIP | 53.8 / 50.6 / 50.3 | 51.6 ± 1.9 [42.7, 60.2] | 65.8 ± 1.5 | 0.209 ± 0.002 | 8.11 ± 0.25 |
+| SignLLM-style, corrected rollout | 53.3 / 62.6 / 56.7 | 57.5 ± 4.7 [48.0, 66.6] | 69.6 ± 4.1 | 0.162 ± 0.002 | 11.45 ± 0.93 |
+| SignLLM-style, original rollout | 45.5 / 52.2 / 45.2 | 47.6 ± 3.9 [37.0, 58.0] | 52.6 ± 2.8 | 0.198 ± 0.018 | 17.10 ± 1.54 |
+
+- GNN-LSTM is first and GCDM second in every seed. GCDM + MiniLM is ahead of GCDM + CLIP by 5.1 points [2.1, 8.7] and in every seed.
+- The SignLLM-style model varies most between seeds and cannot be separated from the text-conditioned variants.
+- Averaging the samples raises BT-B in every seed: by 7.7 [1.3, 14.0], 10.2 [3.8, 16.5] and 7.4 [1.1, 13.6] points (`training/outputs_seeds/seed_averaging.json`).
