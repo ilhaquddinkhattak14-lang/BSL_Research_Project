@@ -316,7 +316,7 @@ Mean ± standard deviation over seeds 0, 1 and 2. Interval: 95% bootstrap over s
 - The SignLLM-style model varies most between seeds and cannot be separated from the text-conditioned variants.
 - Averaging the samples raises BT-B in every seed: by 7.7 [1.3, 14.0], 10.2 [3.8, 16.5] and 7.4 [1.1, 13.6] points (`training/outputs_seeds/seed_averaging.json`).
 
-## 14. Checks after internal reviews (28 December 2026)
+## 14. Checks after internal reviews (28 and 29 December 2026)
 
 **Recognizer without shared signers (BT-C).** Same design as BT-B, trained only on the six signers no generator has seen (U4, U5, U7, U12, U15, U18; 2,795 clips). It reads 82.7% of the 6,510 real clips of the other 12 signers. Source: `training/run_disjoint_recognizer.py`, `training/outputs_disjoint/`.
 
@@ -345,4 +345,36 @@ Mean ± standard deviation over seeds 0, 1 and 2. Interval: 95% bootstrap over s
 - **Outliers:** in 19 validation clips of U18 (signs AIDS and Arthritis) the shoulders are detected unreliably. They dominate the validation losses in section 3. No training or test clip is affected.
 - **Condition scale:** learned sign codes have a mean norm of about 11, projected text embeddings about 0.75.
 - Sources of the last three points: `training/run_review_checks.py`, `training/outputs/baselines/review_checks.json`.
-- **Still running:** the effect of network width (`training/run_width.py`) and text conditions at equal scale (`training/run_text_scale.py`).
+
+**Hand presence when samples are averaged.** Averaging also changes how often the hands are marked present. The presence flags were therefore exchanged between single samples and averages. BT-B top-1 in %, means over three seeds. The dominant hand is present in 65.3% of real test frames. Source: `training/run_averaging_flags.py`, `training/run_smoothed_hands.py`, `training/outputs/baselines/averaging_flags.json`, `smoothed_hands.json`.
+
+| Model | Dominant hand present, samples / averaged (%) | Samples | Averaged | Averaged, flags of the samples | Samples, flags of the average |
+|---|---|---|---|---|---|
+| GCDM | 72.4 / 76.3 | 75.3 | 83.1 | 85.3 | 73.7 |
+| GCDM + MiniLM | 74.6 / 79.2 | 56.7 | 66.9 | 67.3 | 56.3 |
+| GCDM + CLIP | 71.9 / 76.7 | 51.5 | 58.9 | 59.9 | 52.1 |
+
+The value 51.5 for GCDM + CLIP differs from 51.6 in section 13 because two clips of seed 2 are read differently when the stored sequences are scored again (50.18% instead of 50.32%).
+
+**Prediction target and network width.** One seed, reduced budget (32 epochs), validation labels only; BT-B was trained on the validation signers, so BT-A is the main score. Top-1 in %. Compare the rows only with each other. Source: `training/run_width.py`, `training/run_width_check.py`, `training/outputs_width/`.
+
+| Variant | Parameters | BT-A | BT-B |
+|---|---|---|---|
+| Noise, width 128 | 0.67 M | 2.0 | 1.9 |
+| Clean pose, width 128 | 0.67 M | 64.3 | 59.2 |
+| Noise, width 128, skip path | 0.71 M | 22.2 | 4.7 |
+| Noise, width 288 | 3.08 M | 8.5 | 2.9 |
+| Clean pose, width 288 | 3.08 M | 79.4 | 74.7 |
+
+**Text conditions at equal scale.** Seed 0, test labels, top-1 in % with 95% intervals over signs. "Normalized" means that the text condition has the norm of the learned sign codes. Source: `training/run_text_scale.py`, `training/run_text_scale_ci.py`, `training/run_text_scale_share.py`, `training/outputs_textscale/`.
+
+| Condition | BT-B | BT-C |
+|---|---|---|
+| GCDM (learned codes) | 75.1 [66.9, 82.8] | 67.3 [59.0, 75.4] |
+| MiniLM, original | 57.3 [48.3, 65.9] | 52.5 [44.1, 60.5] |
+| MiniLM, normalized | 68.1 [59.3, 76.3] | 61.0 [52.2, 69.2] |
+| CLIP, original | 53.8 [44.8, 62.4] | 47.7 [38.8, 56.4] |
+| CLIP, normalized | 66.4 [58.3, 74.0] | 59.8 [51.0, 68.0] |
+| Fixed random vectors | 57.8 [48.9, 66.5] | 54.9 [46.9, 62.5] |
+
+- Normalizing closes about 60% of the BT-B gap to the learned codes: 0.61 [0.38, 0.92] for MiniLM and 0.59 [0.39, 0.84] for CLIP. A gap of 6.9 and 8.6 points remains.
