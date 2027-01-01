@@ -51,3 +51,7 @@ desktop.ini
 
 # Papers and rating study: kept locally (contain clip ids and poses derived from the dataset)
 paper/
+
+# intermediate weights and locks of the recognizer runs
+training/**/checkpoints/
+training/**/run.lock

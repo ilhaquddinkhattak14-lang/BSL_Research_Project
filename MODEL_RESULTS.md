@@ -378,3 +378,26 @@ The value 51.5 for GCDM + CLIP differs from 51.6 in section 13 because two clips
 | Fixed random vectors | 57.8 [48.9, 66.5] | 54.9 [46.9, 62.5] |
 
 - Normalizing closes about 60% of the BT-B gap to the learned codes: 0.61 [0.38, 0.92] for MiniLM and 0.59 [0.39, 0.84] for CLIP. A gap of 6.9 and 8.6 points remains.
+
+**Recognizers without the 19 outlier clips.** BT-B and BT-C were trained with the 19 clips of U18 named above. Both were trained once more without them, with the same settings and seeds, and scored on the same stored sequences. No generator was trained again. The protocol was fixed before the new scores were known, but after the scores above were known. Top-1 in %, means over three seeds, 95% intervals over signs. Source: `training/run_recognizers_no_outliers.py`, `training/run_no_outliers_rollout.py`, `training/run_no_outliers_controls.py`, `training/outputs_no_outliers/`.
+
+| System | BT-B, all clips | BT-B, without | BT-C, all clips | BT-C, without |
+|---|---|---|---|---|
+| Class mean (no training) | 100.0 [100.0, 100.0] | 97.9 [93.7, 100.0] | 96.6 [91.4, 100.0] | 98.4 [94.9, 100.0] |
+| Central training clip | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 90.4 [82.1, 97.0] | 95.6 [90.0, 100.0] |
+| GNN-LSTM | 97.9 [93.7, 100.0] | 96.9 [92.0, 100.0] | 91.5 [83.5, 98.3] | 93.8 [87.2, 99.0] |
+| GCDM | 75.3 [67.5, 82.7] | 76.3 [68.6, 83.5] | 67.7 [59.5, 75.7] | 68.8 [60.4, 76.9] |
+| GCDM, averaged | 83.1 [74.3, 90.5] | 85.7 [78.1, 92.1] | 82.4 [73.3, 90.2] | 77.1 [67.2, 86.3] |
+| GCDM + MiniLM | 56.7 [47.8, 65.3] | 58.8 [50.0, 67.1] | 51.9 [43.6, 59.8] | 51.3 [43.0, 59.2] |
+| GCDM + MiniLM, averaged | 66.9 [56.0, 77.2] | 68.3 [57.5, 78.5] | 65.1 [54.0, 75.4] | 60.9 [50.1, 71.4] |
+| GCDM + CLIP | 51.5 [42.6, 60.2] | 52.8 [44.2, 61.1] | 45.7 [37.2, 53.9] | 44.2 [36.2, 52.2] |
+| GCDM + CLIP, averaged | 58.9 [47.4, 70.3] | 66.9 [56.3, 77.0] | 55.6 [43.8, 66.4] | 52.4 [41.1, 63.3] |
+| SignLLM-style, corrected rollout | 57.5 [48.0, 66.6] | 60.6 [50.8, 69.8] | 49.2 [38.6, 59.7] | 55.1 [45.0, 64.9] |
+| SignLLM-style, original rollout | 47.6 [37.0, 58.0] | 43.7 [33.1, 54.4] | 45.0 [34.1, 56.2] | 42.6 [31.6, 53.8] |
+| Real clips | 93.1 [89.6, 96.0] | 92.8 [89.5, 95.7] | 82.7 [78.5, 86.5] | 82.8 [78.9, 86.3] |
+| Gain of the corrected rollout | 9.9 [2.4, 17.9] | 17.0 [7.4, 26.4] | 4.2 [-3.2, 11.8] | 12.5 [4.0, 21.3] |
+
+- The class mean no longer reaches 100% under BT-B: it misses one sign, Bandage. It is still not below the GNN-LSTM.
+- The gain of the corrected rollout has an interval above zero with both new recognizers.
+- Averaging raises BT-B and BT-C for every model and seed, as before.
+- Each recognizer was trained once, so the changes also contain the variation between two trainings. The first scores remain the main results.
